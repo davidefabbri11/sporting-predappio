@@ -4,7 +4,7 @@
   "fondazione": 2015,
   "colori": ["Bianco", "Azzurro"],
   "descrizione_breve": "Squadra di calcio di Predappio, fondata nel 2015. Passione, impegno e spirito di squadra sul campo e fuori.",
-  "storia": "L'A.S.D. Sporting Predappio nasce nel 2015 con l'obiettivo di portare nuova energia al calcio predappiese. Partendo dalla Terza Categoria, la squadra ha saputo crescere anno dopo anno, conquistando la promozione in Seconda e poi in Prima Categoria. Un percorso fatto di passione, sacrificio e forte legame con il territorio. Oggi lo Sporting Predappio milita in Seconda Categoria nel Girone N di Ravenna, continuando a rappresentare con orgoglio la comunità di Predappio.",
+  "storia": "L'A.S.D. Sporting Predappio nasce nel 2015 con l'obiettivo di portare nuova energia al calcio predappiese. Partendo dalla Terza Categoria, la squadra ha saputo crescere anno dopo anno, conquistando la promozione in Seconda e poi in Prima Categoria. Un percorso fatto di passione, sacrificio e forte legame con il territorio. Oggi lo Sporting Predappio milita in Prima Categoria nel Girone G, continuando a rappresentare con orgoglio la comunità di Predappio.",
   "presidente": "Claudio Saragoni",
   "stadio": {
     "nome": "Stadio Comunale Strocchi-Cavazzoni",
@@ -65,7 +65,8 @@
     { "stagione": "2022/2023", "categoria": "2ª Categoria" },
     { "stagione": "2023/2024", "categoria": "1ª Categoria" },
     { "stagione": "2024/2025", "categoria": "1ª Categoria" },
-    { "stagione": "2025/2026", "categoria": "2ª Categoria" }
+    { "stagione": "2025/2026", "categoria": "2ª Categoria" },
+    { "stagione": "2026/2027", "categoria": "1ª Categoria" }
   ],
   "elfsightAppId": "fb5f5398-807e-4582-80dc-7c6f6c9cd950"
 }

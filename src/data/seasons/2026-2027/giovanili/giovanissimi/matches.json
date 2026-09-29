@@ -1,0 +1,172 @@
+{
+  "campionato": {
+    "nome": "Giovanissimi Under 15",
+    "girone": "Girone A Forlì",
+    "stagione": "2026/2027",
+    "regione": "Emilia-Romagna"
+  },
+  "partite": [
+    {
+      "giornata": 1,
+      "data": "2026-09-12",
+      "ora": "15:00",
+      "casa": "Futball Cava Ronco",
+      "trasferta": "Sporting Predappio",
+      "risultato": "4-2",
+      "luogo": "Forlì Zanfini"
+    },
+    {
+      "giornata": 2,
+      "data": "2026-09-20",
+      "ora": "10:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Vecchiazzano",
+      "risultato": "4-0",
+      "luogo": "Predappio Alta Comunale"
+    },
+    {
+      "giornata": 3,
+      "data": "2026-09-27",
+      "ora": "10:30",
+      "casa": "Edelweiss Jolly SSDARL",
+      "trasferta": "Sporting Predappio",
+      "risultato": "3-0",
+      "luogo": "Villafranca Giulianini"
+    },
+    {
+      "giornata": 4,
+      "data": "2026-10-04",
+      "ora": "10:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Santa Sofia",
+      "risultato": null,
+      "luogo": "Predappio Alta Comunale"
+    },
+    {
+      "giornata": 5,
+      "data": "2026-10-11",
+      "ora": "10:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Due Emme 1992 sq.B",
+      "risultato": null,
+      "luogo": "Predappio Alta Comunale"
+    },
+    {
+      "giornata": 6,
+      "data": "2026-10-18",
+      "ora": "11:00",
+      "casa": "Union Sammartinese",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "S.Martino Strada Casadei"
+    },
+    {
+      "giornata": 7,
+      "data": "2026-10-25",
+      "ora": "10:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Calcio Forlimpopoli 1928",
+      "risultato": null,
+      "luogo": "Predappio Alta Comunale"
+    },
+    {
+      "giornata": 8,
+      "data": "2026-11-01",
+      "ora": "10:30",
+      "casa": "Pol. Sporting Castrocaro",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Pieve Salutare Fabbri"
+    },
+    {
+      "giornata": 9,
+      "data": "2026-11-08",
+      "ora": "10:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Cesenatico FC",
+      "risultato": null,
+      "luogo": "Predappio Alta Comunale"
+    },
+    {
+      "giornata": 10,
+      "data": "2026-11-22",
+      "ora": "10:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Futball Cava Ronco",
+      "risultato": null,
+      "luogo": "Predappio Alta Comunale"
+    },
+    {
+      "giornata": 11,
+      "data": "2026-11-29",
+      "ora": "09:15",
+      "casa": "Vecchiazzano",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Vecchiazzano Treossi"
+    },
+    {
+      "giornata": 12,
+      "data": "2026-12-06",
+      "ora": "10:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Edelweiss Jolly SSDARL",
+      "risultato": null,
+      "luogo": "Predappio Alta Comunale"
+    },
+    {
+      "giornata": 13,
+      "data": "2026-12-12",
+      "ora": "16:00",
+      "casa": "Santa Sofia",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "S.Sofia Brusati"
+    },
+    {
+      "giornata": 14,
+      "data": "2026-12-19",
+      "ora": "15:00",
+      "casa": "Due Emme 1992 sq.B",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Bacciolino di Mercato Saraceno"
+    },
+    {
+      "giornata": 15,
+      "data": "2027-01-17",
+      "ora": "10:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Union Sammartinese",
+      "risultato": null,
+      "luogo": "Predappio Alta Comunale"
+    },
+    {
+      "giornata": 16,
+      "data": "2027-01-25",
+      "ora": "17:30",
+      "casa": "Calcio Forlimpopoli 1928",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Forlimpopoli Colli"
+    },
+    {
+      "giornata": 17,
+      "data": "2027-01-31",
+      "ora": "10:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Pol. Sporting Castrocaro",
+      "risultato": null,
+      "luogo": "Predappio Alta Comunale"
+    },
+    {
+      "giornata": 18,
+      "data": "2027-02-06",
+      "ora": "15:00",
+      "casa": "Cesenatico FC",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Cesenatico Gozzoli"
+    }
+  ]
+}

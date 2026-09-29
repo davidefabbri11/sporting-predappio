@@ -1,0 +1,310 @@
+{
+  "campionato": {
+    "nome": "1ª Categoria",
+    "girone": "Girone G",
+    "stagione": "2026/2027",
+    "regione": "Emilia-Romagna"
+  },
+  "partite": [
+    {
+      "giornata": 1,
+      "data": "2026-09-12",
+      "ora": "15:00",
+      "casa": "Calcio Forlimpopoli 1928",
+      "trasferta": "Sporting Predappio",
+      "risultato": "0-1",
+      "luogo": "Forlimpopoli Filippi",
+      "marcatoriCasa": [],
+      "marcatoriTrasferta": [
+        {
+          "nome": "Alessio Ambrogetti",
+          "minuto": 47
+        }
+      ]
+    },
+    {
+      "giornata": 2,
+      "data": "2026-09-20",
+      "ora": "15:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Calcio Cotignola",
+      "risultato": "0-2",
+      "luogo": "Stadio Strocchi-Cavazzoni",
+      "marcatoriCasa": [],
+      "marcatoriTrasferta": [
+        {
+          "nome": "Vecchi G.",
+          "minuto": 11
+        },
+        {
+          "nome": "Giannuzzo M.",
+          "minuto": 73
+        }
+      ]
+    },
+    {
+      "giornata": 3,
+      "data": "2026-09-27",
+      "ora": "15:30",
+      "casa": "Virtus Faenza S.S.D.AR.L.",
+      "trasferta": "Sporting Predappio",
+      "risultato": "1-1",
+      "luogo": "Faenza Stadio Neri",
+      "marcatoriCasa": [
+        {
+          "nome": "Righini",
+          "minuto": 79
+        }
+      ],
+      "marcatoriTrasferta": [
+        {
+          "nome": "Bance A.",
+          "minuto": 84
+        }
+      ]
+    },
+    {
+      "giornata": 4,
+      "data": "2026-10-04",
+      "ora": "15:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Classe",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 5,
+      "data": "2026-10-11",
+      "ora": "15:30",
+      "casa": "Porto Fuori Calcio A.S.D.",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Porto Fuori Miserocchi"
+    },
+    {
+      "giornata": 6,
+      "data": "2026-10-18",
+      "ora": "15:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Vis RF Faventia",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 7,
+      "data": "2026-10-25",
+      "ora": "14:30",
+      "casa": "San Vittore",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "S.Vittore Benedetti"
+    },
+    {
+      "giornata": 8,
+      "data": "2026-11-01",
+      "ora": "14:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Riolese Sportiva",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 9,
+      "data": "2026-11-04",
+      "ora": "20:30",
+      "casa": "Vecchiazzano",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Vecchiazzano Treossi"
+    },
+    {
+      "giornata": 10,
+      "data": "2026-11-08",
+      "ora": "14:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Meldola",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 11,
+      "data": "2026-11-15",
+      "ora": "14:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Pianta",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 12,
+      "data": "2026-11-21",
+      "ora": "15:00",
+      "casa": "Fosso Ghiaia",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Lido di Savio Comunale"
+    },
+    {
+      "giornata": 13,
+      "data": "2026-11-29",
+      "ora": "14:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Rumagna",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 14,
+      "data": "2026-12-06",
+      "ora": "14:30",
+      "casa": "Savio Calcio A.S.D.",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Savio di Cervia Marchetti"
+    },
+    {
+      "giornata": 15,
+      "data": "2026-12-13",
+      "ora": "14:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Modigliana Calcio",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 16,
+      "data": "2027-01-17",
+      "ora": "14:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Calcio Forlimpopoli 1928",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 17,
+      "data": "2027-01-24",
+      "ora": "14:30",
+      "casa": "Calcio Cotignola",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Cotignola Dalmonte A"
+    },
+    {
+      "giornata": 18,
+      "data": "2027-01-30",
+      "ora": "15:00",
+      "casa": "Sporting Predappio",
+      "trasferta": "Virtus Faenza S.S.D.AR.L.",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 19,
+      "data": "2027-02-07",
+      "ora": "14:30",
+      "casa": "Classe",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "S.Apollinare Classe 1"
+    },
+    {
+      "giornata": 20,
+      "data": "2027-02-14",
+      "ora": "14:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Porto Fuori Calcio A.S.D.",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 21,
+      "data": "2027-02-21",
+      "ora": "14:30",
+      "casa": "Vis RF Faventia",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Faenza Zappi B sintetico"
+    },
+    {
+      "giornata": 22,
+      "data": "2027-02-28",
+      "ora": "14:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "San Vittore",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 23,
+      "data": "2027-03-07",
+      "ora": "14:30",
+      "casa": "Riolese Sportiva",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Riolo Terme Campo A"
+    },
+    {
+      "giornata": 24,
+      "data": "2027-03-13",
+      "ora": "15:00",
+      "casa": "Sporting Predappio",
+      "trasferta": "Vecchiazzano",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 25,
+      "data": "2027-03-21",
+      "ora": "14:30",
+      "casa": "Meldola",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Meldola Pantieri 1 sintetico"
+    },
+    {
+      "giornata": 26,
+      "data": "2027-04-04",
+      "ora": "15:30",
+      "casa": "Pianta",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Forlì Focacci Pianta"
+    },
+    {
+      "giornata": 27,
+      "data": "2027-04-11",
+      "ora": "15:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Fosso Ghiaia",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 28,
+      "data": "2027-04-18",
+      "ora": "15:30",
+      "casa": "Rumagna",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Villa Chiaviche di Cesena"
+    },
+    {
+      "giornata": 29,
+      "data": "2027-04-25",
+      "ora": "15:30",
+      "casa": "Sporting Predappio",
+      "trasferta": "Savio Calcio A.S.D.",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 30,
+      "data": "2027-05-02",
+      "ora": "15:30",
+      "casa": "Modigliana Calcio",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Modigliana Cimatti"
+    }
+  ]
+}

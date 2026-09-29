@@ -1,0 +1,231 @@
+{
+  "campionato": {
+    "nome": "Juniores Under 19",
+    "girone": "Girone A Forlì",
+    "stagione": "2026/2027",
+    "regione": "Emilia-Romagna"
+  },
+  "partite": [
+    {
+      "giornata": 1,
+      "data": "2026-09-26",
+      "ora": "15:00",
+      "casa": "Fratta Terme",
+      "trasferta": "Sporting Predappio",
+      "risultato": "4-1",
+      "luogo": "Panighina di Bertinoro",
+      "marcatoriCasa": [
+        {
+          "nome": "Filippo Ravaglioli",
+          "minuto": 21
+        },
+        {
+          "nome": "Lorenzo Conti",
+          "minuto": 29
+        },
+        {
+          "nome": "Lorenzo Conti",
+          "minuto": 55
+        },
+        {
+          "nome": "Giulio Massenzio",
+          "minuto": 60
+        }
+      ],
+      "marcatoriTrasferta": [
+        {
+          "nome": "Bilal El Bachri"
+        }
+      ]
+    },
+    {
+      "giornata": 2,
+      "data": "2026-10-03",
+      "ora": "16:00",
+      "casa": "Sporting Predappio",
+      "trasferta": "Vecchiazzano",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 3,
+      "data": "2026-10-10",
+      "ora": "16:00",
+      "casa": "Sporting Predappio",
+      "trasferta": "Santa Sofia",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 4,
+      "data": "2026-10-17",
+      "ora": "15:30",
+      "casa": "U.S.R.",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Casone Rocca S.Casciano Leoni"
+    },
+    {
+      "giornata": 5,
+      "data": "2026-10-24",
+      "ora": "16:00",
+      "casa": "Sporting Predappio",
+      "trasferta": "Pianta",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 6,
+      "data": "2026-10-31",
+      "ora": "15:00",
+      "casa": "Atletic Frampula A.S.D.",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Meldola Sint. Pantieri Gugnoni"
+    },
+    {
+      "giornata": 7,
+      "data": "2026-11-07",
+      "ora": "16:00",
+      "casa": "Sporting Predappio",
+      "trasferta": "Union Sammartinese",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 8,
+      "data": "2026-11-14",
+      "ora": "15:00",
+      "casa": "Junior Rumagna F.C.",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Budrio di Cesena"
+    },
+    {
+      "giornata": 9,
+      "data": "2026-11-21",
+      "ora": "16:00",
+      "casa": "Sporting Predappio",
+      "trasferta": "Around Sport S.r.l.",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 10,
+      "data": "2026-11-30",
+      "ora": "20:00",
+      "casa": "Vis RF Faventia",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Faenza Zappi B sintetico"
+    },
+    {
+      "giornata": 11,
+      "data": "2026-12-05",
+      "ora": "16:00",
+      "casa": "Sporting Predappio",
+      "trasferta": "Borgo Tuliero",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 12,
+      "data": "2027-01-30",
+      "ora": "16:00",
+      "casa": "Sporting Predappio",
+      "trasferta": "Fratta Terme",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 13,
+      "data": "2027-02-06",
+      "ora": "15:00",
+      "casa": "Vecchiazzano",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Vecchiazzano Treossi"
+    },
+    {
+      "giornata": 14,
+      "data": "2027-02-13",
+      "ora": "16:00",
+      "casa": "Santa Sofia",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Galeata Comunale"
+    },
+    {
+      "giornata": 15,
+      "data": "2027-02-20",
+      "ora": "16:00",
+      "casa": "Sporting Predappio",
+      "trasferta": "U.S.R.",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 16,
+      "data": "2027-02-27",
+      "ora": "15:00",
+      "casa": "Pianta",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Forlì Focacci Pianta"
+    },
+    {
+      "giornata": 17,
+      "data": "2027-03-06",
+      "ora": "16:00",
+      "casa": "Sporting Predappio",
+      "trasferta": "Atletic Frampula A.S.D.",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 18,
+      "data": "2027-03-13",
+      "ora": "15:00",
+      "casa": "Union Sammartinese",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "S.Martino Strada Casadei"
+    },
+    {
+      "giornata": 19,
+      "data": "2027-03-20",
+      "ora": "16:00",
+      "casa": "Sporting Predappio",
+      "trasferta": "Junior Rumagna F.C.",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 20,
+      "data": "2027-04-03",
+      "ora": "16:00",
+      "casa": "Around Sport S.r.l.",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Savignano s/R Valle Ferrovia"
+    },
+    {
+      "giornata": 21,
+      "data": "2027-04-10",
+      "ora": "16:00",
+      "casa": "Sporting Predappio",
+      "trasferta": "Vis RF Faventia",
+      "risultato": null,
+      "luogo": "Stadio Strocchi-Cavazzoni"
+    },
+    {
+      "giornata": 22,
+      "data": "2027-04-17",
+      "ora": "15:00",
+      "casa": "Borgo Tuliero",
+      "trasferta": "Sporting Predappio",
+      "risultato": null,
+      "luogo": "Reda di Faenza"
+    }
+  ]
+}

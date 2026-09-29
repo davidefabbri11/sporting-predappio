@@ -1,0 +1,183 @@
+{
+  "aggiornamento": "2026-09-29",
+  "giornata": 3,
+  "classifica": [
+    {
+      "pos": 1,
+      "squadra": "Calcio Cotignola",
+      "punti": 9,
+      "pg": 3,
+      "v": 3,
+      "n": 0,
+      "p": 0,
+      "gf": 7,
+      "gs": 2
+    },
+    {
+      "pos": 2,
+      "squadra": "S. Vittore TSC",
+      "punti": 9,
+      "pg": 3,
+      "v": 3,
+      "n": 0,
+      "p": 0,
+      "gf": 7,
+      "gs": 2
+    },
+    {
+      "pos": 3,
+      "squadra": "Meldola",
+      "punti": 7,
+      "pg": 3,
+      "v": 2,
+      "n": 1,
+      "p": 0,
+      "gf": 7,
+      "gs": 2
+    },
+    {
+      "pos": 4,
+      "squadra": "Savio Calcio",
+      "punti": 7,
+      "pg": 3,
+      "v": 2,
+      "n": 1,
+      "p": 0,
+      "gf": 9,
+      "gs": 4
+    },
+    {
+      "pos": 5,
+      "squadra": "Vecchiazzano",
+      "punti": 7,
+      "pg": 3,
+      "v": 2,
+      "n": 1,
+      "p": 0,
+      "gf": 4,
+      "gs": 2
+    },
+    {
+      "pos": 6,
+      "squadra": "Classe",
+      "punti": 4,
+      "pg": 3,
+      "v": 1,
+      "n": 1,
+      "p": 1,
+      "gf": 5,
+      "gs": 5
+    },
+    {
+      "pos": 7,
+      "squadra": "Vis R.F. Faventia",
+      "punti": 4,
+      "pg": 3,
+      "v": 1,
+      "n": 1,
+      "p": 1,
+      "gf": 5,
+      "gs": 5
+    },
+    {
+      "pos": 8,
+      "squadra": "Sporting Predappio",
+      "punti": 4,
+      "pg": 3,
+      "v": 1,
+      "n": 1,
+      "p": 1,
+      "gf": 2,
+      "gs": 3
+    },
+    {
+      "pos": 9,
+      "squadra": "Rumagna",
+      "punti": 4,
+      "pg": 3,
+      "v": 1,
+      "n": 1,
+      "p": 1,
+      "gf": 5,
+      "gs": 8
+    },
+    {
+      "pos": 10,
+      "squadra": "Calcio Forlimp.",
+      "punti": 3,
+      "pg": 3,
+      "v": 1,
+      "n": 0,
+      "p": 2,
+      "gf": 4,
+      "gs": 2
+    },
+    {
+      "pos": 11,
+      "squadra": "Riolese Sportiva",
+      "punti": 3,
+      "pg": 3,
+      "v": 1,
+      "n": 0,
+      "p": 2,
+      "gf": 4,
+      "gs": 5
+    },
+    {
+      "pos": 12,
+      "squadra": "Fosso Ghiaia",
+      "punti": 2,
+      "pg": 3,
+      "v": 0,
+      "n": 2,
+      "p": 1,
+      "gf": 5,
+      "gs": 7
+    },
+    {
+      "pos": 13,
+      "squadra": "Modigliana",
+      "punti": 1,
+      "pg": 3,
+      "v": 0,
+      "n": 1,
+      "p": 2,
+      "gf": 4,
+      "gs": 6
+    },
+    {
+      "pos": 14,
+      "squadra": "Porto Fuori",
+      "punti": 1,
+      "pg": 3,
+      "v": 0,
+      "n": 1,
+      "p": 2,
+      "gf": 3,
+      "gs": 6
+    },
+    {
+      "pos": 15,
+      "squadra": "Virtus Faenza",
+      "punti": 1,
+      "pg": 3,
+      "v": 0,
+      "n": 1,
+      "p": 2,
+      "gf": 2,
+      "gs": 8
+    },
+    {
+      "pos": 16,
+      "squadra": "Pianta",
+      "punti": 0,
+      "pg": 3,
+      "v": 0,
+      "n": 0,
+      "p": 3,
+      "gf": 2,
+      "gs": 8
+    }
+  ],
+  "marcatori": []
+}
