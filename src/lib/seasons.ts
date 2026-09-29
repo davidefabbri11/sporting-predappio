@@ -14,6 +14,7 @@ const firstTeamMatches = import.meta.glob('../data/seasons/*/prima-squadra/match
 const firstTeamClassifica = import.meta.glob('../data/seasons/*/prima-squadra/classifica.json', { eager: true });
 const youthRosters = import.meta.glob('../data/seasons/*/giovanili/*/team.json', { eager: true });
 const youthStaffs = import.meta.glob('../data/seasons/*/giovanili/*/staff.json', { eager: true });
+const youthMatches = import.meta.glob('../data/seasons/*/giovanili/*/matches.json', { eager: true });
 
 // Types
 export interface SeasonEntry {
@@ -167,6 +168,11 @@ export function getYouthRoster(seasonId: string, categoryId: string): Player[] {
 /** Get youth category staff */
 export function getYouthStaff(seasonId: string, categoryId: string): StaffMember[] {
   return findBySeasonAndCategory<StaffMember[]>(youthStaffs, seasonId, categoryId) ?? [];
+}
+
+/** Get youth category match data */
+export function getYouthMatches(seasonId: string, categoryId: string): MatchData | null {
+  return findBySeasonAndCategory<MatchData>(youthMatches, seasonId, categoryId);
 }
 
 /** Check if a season ID is valid */

@@ -3,7 +3,8 @@ import Layout from '../../../layouts/Layout.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 import SeasonSwitcher from '../../../components/SeasonSwitcher.astro';
 import RosterView from '../../../components/RosterView.astro';
-import { getAllSeasons, getSeasonLabel, getSeasonManifest, getYouthRoster, getYouthStaff, isValidSeason } from '../../../lib/seasons';
+import CalendarView from '../../../components/CalendarView.astro';
+import { getAllSeasons, getSeasonLabel, getSeasonManifest, getYouthRoster, getYouthStaff, getYouthMatches, isValidSeason } from '../../../lib/seasons';
 
 export function getStaticPaths() {
   const seasons = getAllSeasons();
@@ -37,6 +38,7 @@ if (!categoryInfo) {
 
 const team = getYouthRoster(seasonId, categoryId);
 const staff = getYouthStaff(seasonId, categoryId);
+const matchData = getYouthMatches(seasonId, categoryId);
 ---
 
 <Layout title={`${categoryInfo.nome} ${seasonLabel} | Sporting Predappio`} description={`Rosa ${categoryInfo.nome} (${categoryInfo.annate}) dell'A.S.D. Sporting Predappio - Stagione ${seasonLabel}.`}>
@@ -53,4 +55,6 @@ const staff = getYouthStaff(seasonId, categoryId);
   </PageHeader>
 
   <RosterView team={team} staff={staff} />
+
+  {matchData && <CalendarView matchData={matchData} />}
 </Layout>
