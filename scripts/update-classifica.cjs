@@ -10,8 +10,8 @@
  *
  * Parametri romagnasport:
  *   id_squadra = 7449 (Sporting Predappio)
- *   gir / id_girone = 271 (2a Categoria Girone N RA 2025/2026)
- *   anno = 2025 (stagione 2025/2026)
+ *   gir / id_girone = 6 (1a Categoria Girone G 2026/2027)
+ *   anno = 2026 (stagione 2026/2027)
  */
 
 const https = require('https');
@@ -21,9 +21,9 @@ const path = require('path');
 
 const CONFIG = {
   idSquadra: 7449,
-  idGirone: 271,
-  anno: 2025,
-  seasonFolder: '2025-2026',
+  idGirone: 6,
+  anno: 2026,
+  seasonFolder: '2026-2027',
   teamName: 'Sporting Predappio',
   teamAbbrev: 'Spo',
 };
@@ -239,8 +239,12 @@ function parseMatchResults(html) {
       risultato = `${resultMatch[1]}-${resultMatch[2]}`;
     }
 
+    // Extract giornata: <td data-label="Giornata">Na giornata</td>
+    const giornataMatch = rowHtml.match(/data-label="Giornata"[^>]*>(\d+)a giornata/);
+
     const [dd, mm, yyyy] = dateMatch[1].split('/');
     results.push({
+      giornata: giornataMatch ? parseInt(giornataMatch[1]) : null,
       data: `${yyyy}-${mm}-${dd}`,
       casa: teamDivs[0],
       trasferta: teamDivs[1],
@@ -335,7 +339,9 @@ function mergeMatchResults(existingMatches, scrapedResults) {
   const unmatched = [];
 
   for (const partita of existingMatches.partite) {
+    // Match by giornata when available: fuzzy team names can confuse first and second leg
     const found = scrapedResults.find((r) => {
+      if (r.giornata !== null) return r.giornata === partita.giornata;
       return teamsMatch(r.casa, partita.casa) && teamsMatch(r.trasferta, partita.trasferta);
     });
 
