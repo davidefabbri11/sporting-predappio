@@ -2,16 +2,16 @@
 
 /**
  * Scraper per aggiornare dati da romagnasport.com:
- *   - Classifica e marcatori → classifica.json
+ *   - Classifica e marcatori → classifica.json (solo prima squadra)
  *   - Risultati partite → matches.json (aggiorna risultati)
  *   - Marcatori per partita → matches.json (aggiorna marcatoriCasa/marcatoriTrasferta)
  *
  * Uso: node scripts/update-classifica.cjs
  *
- * Parametri romagnasport:
- *   id_squadra = 7449 (Sporting Predappio)
- *   gir / id_girone = 6 (1a Categoria Girone G 2026/2027)
- *   anno = 2026 (stagione 2026/2027)
+ * Parametri romagnasport (stagione 2026/2027, anno = 2026):
+ *   Prima squadra     id_squadra = 7449,  gir = 6  (1a Categoria Girone G)
+ *   Juniores U19      id_squadra = 17556, gir = 21 (Juniores Provinciale Fo-Ce)
+ *   Giovanissimi U15  id_squadra = 16449, gir = 81 (U.15 Provinciale Forlì Gir. A)
  */
 
 const https = require('https');
@@ -20,13 +20,21 @@ const fs = require('fs');
 const path = require('path');
 
 const CONFIG = {
-  idSquadra: 7449,
-  idGirone: 6,
   anno: 2026,
   seasonFolder: '2026-2027',
   teamName: 'Sporting Predappio',
   teamAbbrev: 'Spo',
 };
+
+const TEAMS = [
+  { label: 'Prima squadra', folder: 'prima-squadra', idSquadra: 7449, idGirone: 6, classifica: true },
+  { label: 'Juniores U19', folder: 'giovanili/juniores', idSquadra: 17556, idGirone: 21, classifica: false },
+  { label: 'Giovanissimi U15', folder: 'giovanili/giovanissimi', idSquadra: 16449, idGirone: 81, classifica: false },
+];
+
+// romagnasport keeps the official calendar date: anticipi and host-field turns
+// (1-2 days off) are not reflected, so only larger shifts count as reschedules
+const MAX_IGNORED_DATE_SHIFT_DAYS = 2;
 
 // Map abbreviated names → full names for Sporting players
 const PLAYER_NAMES = {
@@ -44,18 +52,7 @@ const PLAYER_NAMES = {
   'Sansovini N.': 'Nicola Sansovini',
 };
 
-const DATA_DIR = path.join(
-  __dirname,
-  '..',
-  'src',
-  'data',
-  'seasons',
-  CONFIG.seasonFolder,
-  'prima-squadra'
-);
-
-const CLASSIFICA_PATH = path.join(DATA_DIR, 'classifica.json');
-const MATCHES_PATH = path.join(DATA_DIR, 'matches.json');
+const SEASON_DIR = path.join(__dirname, '..', 'src', 'data', 'seasons', CONFIG.seasonFolder);
 
 // ── Fetch helper ──────────────────────────────────────────────
 
@@ -71,9 +68,10 @@ function fetchUrl(url, retries = 2) {
           if (retries > 0) return setTimeout(() => fetchUrl(url, retries - 1).then(resolve).catch(reject), 500);
           return reject(new Error(`HTTP ${res.statusCode}`));
         }
-        let data = '';
-        res.on('data', (chunk) => (data += chunk));
-        res.on('end', () => resolve(data));
+        const chunks = [];
+        res.on('data', (chunk) => chunks.push(chunk));
+        // romagnasport serves ISO-8859-1
+        res.on('end', () => resolve(Buffer.concat(chunks).toString('latin1')));
       })
       .on('error', (err) => {
         if (retries > 0) setTimeout(() => fetchUrl(url, retries - 1).then(resolve).catch(reject), 500);
@@ -283,8 +281,11 @@ function parseTabellino(html) {
     .replace(/&nbsp;/g, ' ')
     .replace(/&amp;/g, '&');
 
+  const giornataMatch = text.match(/(\d+)a giornata/);
+  const giornata = giornataMatch ? parseInt(giornataMatch[1]) : null;
+
   const marcatoriMatch = text.match(/Marcatori:\s*([\s\S]*?)(?:\.\s*$|\.\s+[A-Z]|\n\n)/m);
-  if (!marcatoriMatch) return { casa, trasferta, marcatoriCasa: [], marcatoriTrasferta: [] };
+  if (!marcatoriMatch) return { giornata, casa, trasferta, marcatoriCasa: [], marcatoriTrasferta: [] };
 
   const marcatoriText = marcatoriMatch[1].replace(/\s+/g, ' ').trim();
 
@@ -317,7 +318,8 @@ function parseTabellino(html) {
     // Resolve full name for Sporting players
     const fullName = PLAYER_NAMES[rawName] || rawName;
 
-    const entry = { nome: fullName, minuto };
+    // "0'" means the minute is unknown
+    const entry = minuto > 0 ? { nome: fullName, minuto } : { nome: fullName };
     if (isRigore) entry.rigore = true;
     if (isAutorete) entry.autorete = true;
 
@@ -328,7 +330,7 @@ function parseTabellino(html) {
     }
   }
 
-  return { casa, trasferta, marcatoriCasa, marcatoriTrasferta };
+  return { giornata, casa, trasferta, marcatoriCasa, marcatoriTrasferta };
 }
 
 // ── Merge results into existing matches.json ──────────────────
@@ -363,7 +365,8 @@ function mergeMatchResults(existingMatches, scrapedResults) {
     }
 
     // Update date if changed (for rescheduled matches)
-    if (found.data && found.data !== partita.data) {
+    const shiftDays = Math.abs(Date.parse(found.data) - Date.parse(partita.data)) / 86400000;
+    if (found.data && shiftDays > MAX_IGNORED_DATE_SHIFT_DAYS) {
       console.log(`   📅 G${partita.giornata} ${partita.casa} vs ${partita.trasferta}: data ${partita.data} → ${found.data}`);
       partita.data = found.data;
       updatedDates++;
@@ -392,6 +395,7 @@ function mergeTabellini(existingMatches, tabelliniData) {
     if (partita.marcatoriTrasferta && partita.marcatoriTrasferta.length > 0) continue;
 
     const tab = tabelliniData.find((t) => {
+      if (t.giornata !== null) return t.giornata === partita.giornata;
       return teamsMatch(t.casa, partita.casa) && teamsMatch(t.trasferta, partita.trasferta);
     });
 
@@ -420,17 +424,21 @@ function findTabellinoIds(html) {
 
 // ── Main ──────────────────────────────────────────────────────
 
-async function main() {
-  console.log('🔄 Aggiornamento dati da romagnasport.com...\n');
+async function updateTeam(team) {
+  const dataDir = path.join(SEASON_DIR, team.folder);
+  const classificaPath = path.join(dataDir, 'classifica.json');
+  const matchesPath = path.join(dataDir, 'matches.json');
 
-  try {
-    // ── 1. Classifica ──
-    const classificaUrl = `https://www.romagnasport.com/tuttocalcio/classifica.php?gir=${CONFIG.idGirone}&anno=${CONFIG.anno}`;
-    console.log('📊 Scaricando classifica...');
-    const classificaHtml = await fetchUrl(classificaUrl);
-    const classifica = parseClassifica(classificaHtml);
-    const giornata = parseGiornata(classificaHtml);
+  console.log(`\n══ ${team.label} ══`);
 
+  // ── 1. Classifica (also the source of the current round's tabellino links) ──
+  const classificaUrl = `https://www.romagnasport.com/tuttocalcio/classifica.php?gir=${team.idGirone}&anno=${CONFIG.anno}`;
+  console.log('📊 Scaricando classifica...');
+  const classificaHtml = await fetchUrl(classificaUrl);
+  const classifica = parseClassifica(classificaHtml);
+  const giornata = parseGiornata(classificaHtml);
+
+  if (team.classifica) {
     if (classifica.length === 0) {
       console.log('⚠️  Nessun dato nella classifica. Formato pagina cambiato?');
       console.log('   Aggiorna manualmente classifica.json');
@@ -439,7 +447,7 @@ async function main() {
     }
 
     // ── 2. Marcatori ──
-    const marcatoriUrl = `https://www.romagnasport.com/tuttocalcio/marcatori.php?id_girone=${CONFIG.idGirone}&anno=${CONFIG.anno}&id_squadra=${CONFIG.idSquadra}`;
+    const marcatoriUrl = `https://www.romagnasport.com/tuttocalcio/marcatori.php?id_girone=${team.idGirone}&anno=${CONFIG.anno}&id_squadra=${team.idSquadra}`;
     console.log('⚽ Scaricando marcatori...');
     const marcatoriHtml = await fetchUrl(marcatoriUrl);
     const marcatori = parseMarcatori(marcatoriHtml);
@@ -449,96 +457,102 @@ async function main() {
     if (classifica.length > 0) {
       const today = new Date().toISOString().split('T')[0];
       let finalMarcatori = marcatori;
-      if (marcatori.length === 0 && fs.existsSync(CLASSIFICA_PATH)) {
-        const existing = JSON.parse(fs.readFileSync(CLASSIFICA_PATH, 'utf-8'));
+      if (marcatori.length === 0 && fs.existsSync(classificaPath)) {
+        const existing = JSON.parse(fs.readFileSync(classificaPath, 'utf-8'));
         if (existing.marcatori && existing.marcatori.length > 0) {
           finalMarcatori = existing.marcatori;
           console.log('   ℹ️  Marcatori non trovati, mantenuti dati esistenti');
         }
       }
       const classificaData = { aggiornamento: today, giornata, classifica, marcatori: finalMarcatori };
-      fs.writeFileSync(CLASSIFICA_PATH, JSON.stringify(classificaData, null, 2) + '\n');
-      console.log(`\n   💾 ${path.relative(process.cwd(), CLASSIFICA_PATH)} aggiornato`);
+      fs.writeFileSync(classificaPath, JSON.stringify(classificaData, null, 2) + '\n');
+      console.log(`\n   💾 ${path.relative(process.cwd(), classificaPath)} aggiornato`);
     }
-
-    // ── 3. Risultati partite ──
-    const statsUrl = `https://www.romagnasport.com/tuttocalcio/statistiche_squadra.php?id_squadra=${CONFIG.idSquadra}&anno=${CONFIG.anno}`;
-    console.log('\n📅 Scaricando risultati partite...');
-    const statsHtml = await fetchUrl(statsUrl);
-    const scrapedResults = parseMatchResults(statsHtml);
-    console.log(`   ✅ ${scrapedResults.length} risultati trovati`);
-
-    let matchesModified = false;
-    let existingMatches;
-    if (fs.existsSync(MATCHES_PATH)) {
-      existingMatches = JSON.parse(fs.readFileSync(MATCHES_PATH, 'utf-8'));
-    }
-
-    if (scrapedResults.length > 0 && existingMatches) {
-      const updated = mergeMatchResults(existingMatches, scrapedResults);
-
-      if (updated > 0) {
-        matchesModified = true;
-        console.log(`   💾 ${updated} aggiornamenti in matches.json`);
-      } else {
-        console.log('   ℹ️  Nessun nuovo risultato da aggiornare');
-      }
-    }
-
-    // ── 4. Tabellini (marcatori per partita) ──
-    // Find tabellino IDs from the classifica page
-    const tabellinoIds = findTabellinoIds(classificaHtml);
-    console.log(`\n📋 Trovati ${tabellinoIds.length} tabellino link nella pagina classifica`);
-
-    // Also look for IDs that might be Sporting Predappio matches
-    // Filter to only fetch tabellini that contain "Sporting"
-    const tabelliniData = [];
-    for (const id of tabellinoIds) {
-      try {
-        const tabUrl = `https://www.romagnasport.com/tabellino.php?id_partita=${id}`;
-        const tabHtml = await fetchUrl(tabUrl);
-        if (tabHtml.includes('Sporting')) {
-          const tabData = parseTabellino(tabHtml);
-          if (tabData.marcatoriCasa.length > 0 || tabData.marcatoriTrasferta.length > 0) {
-            tabelliniData.push(tabData);
-            console.log(`   ✅ ${tabData.casa} vs ${tabData.trasferta}`);
-          }
-        }
-      } catch (err) {
-        // Ignore errors for individual tabellini
-      }
-    }
-
-    if (tabelliniData.length > 0 && existingMatches) {
-      const updatedTab = mergeTabellini(existingMatches, tabelliniData);
-      if (updatedTab > 0) {
-        matchesModified = true;
-        console.log(`   💾 ${updatedTab} tabellini aggiornati`);
-      }
-    }
-
-    // Save matches.json once if anything changed
-    if (matchesModified && existingMatches) {
-      fs.writeFileSync(MATCHES_PATH, JSON.stringify(existingMatches, null, 2) + '\n');
-      console.log(`\n   💾 ${path.relative(process.cwd(), MATCHES_PATH)} aggiornato`);
-    }
-
-    // ── Riepilogo ──
-    console.log('\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-    const noi = classifica.find((t) => t.squadra.includes('Sporting'));
-    if (noi) {
-      console.log(`🏆 Sporting Predappio: ${noi.pos}° posto con ${noi.punti} punti`);
-      console.log(`   ${noi.v}V ${noi.n}N ${noi.p}P | Gol: ${noi.gf}-${noi.gs} (${noi.gf - noi.gs > 0 ? '+' : ''}${noi.gf - noi.gs})`);
-    }
-    if (marcatori.length > 0) {
-      console.log(`⚽ Capocannoniere: ${marcatori[0].nome} (${marcatori[0].gol} gol)`);
-    }
-    console.log('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n');
-  } catch (err) {
-    console.error('❌ Errore:', err.message);
-    console.log('\n💡 Se il formato è cambiato, aggiorna i file manualmente');
-    process.exit(1);
   }
+
+  // ── 3. Risultati partite ──
+  const statsUrl = `https://www.romagnasport.com/tuttocalcio/statistiche_squadra.php?id_squadra=${team.idSquadra}&anno=${CONFIG.anno}`;
+  console.log('\n📅 Scaricando risultati partite...');
+  const statsHtml = await fetchUrl(statsUrl);
+  const scrapedResults = parseMatchResults(statsHtml);
+  console.log(`   ✅ ${scrapedResults.length} risultati trovati`);
+
+  let matchesModified = false;
+  let existingMatches;
+  if (fs.existsSync(matchesPath)) {
+    existingMatches = JSON.parse(fs.readFileSync(matchesPath, 'utf-8'));
+  }
+
+  if (scrapedResults.length > 0 && existingMatches) {
+    const updated = mergeMatchResults(existingMatches, scrapedResults);
+
+    if (updated > 0) {
+      matchesModified = true;
+      console.log(`   💾 ${updated} aggiornamenti in matches.json`);
+    } else {
+      console.log('   ℹ️  Nessun nuovo risultato da aggiornare');
+    }
+  }
+
+  // ── 4. Tabellini (marcatori per partita) ──
+  const tabellinoIds = findTabellinoIds(classificaHtml);
+  console.log(`\n📋 Trovati ${tabellinoIds.length} tabellino link nella pagina classifica`);
+
+  // Only keep tabellini that involve Sporting Predappio
+  const tabelliniData = [];
+  for (const id of tabellinoIds) {
+    try {
+      const tabUrl = `https://www.romagnasport.com/tabellino.php?id_partita=${id}`;
+      const tabHtml = await fetchUrl(tabUrl);
+      if (tabHtml.includes('Sporting')) {
+        const tabData = parseTabellino(tabHtml);
+        if (tabData.marcatoriCasa.length > 0 || tabData.marcatoriTrasferta.length > 0) {
+          tabelliniData.push(tabData);
+          console.log(`   ✅ ${tabData.casa} vs ${tabData.trasferta}`);
+        }
+      }
+    } catch (err) {
+      // Ignore errors for individual tabellini
+    }
+  }
+
+  if (tabelliniData.length > 0 && existingMatches) {
+    const updatedTab = mergeTabellini(existingMatches, tabelliniData);
+    if (updatedTab > 0) {
+      matchesModified = true;
+      console.log(`   💾 ${updatedTab} tabellini aggiornati`);
+    }
+  }
+
+  // Save matches.json once if anything changed
+  if (matchesModified && existingMatches) {
+    fs.writeFileSync(matchesPath, JSON.stringify(existingMatches, null, 2) + '\n');
+    console.log(`\n   💾 ${path.relative(process.cwd(), matchesPath)} aggiornato`);
+  }
+
+  // ── Riepilogo ──
+  const noi = classifica.find((t) => t.squadra.includes('Sporting'));
+  if (noi) {
+    console.log(`\n🏆 ${team.label}: ${noi.pos}° posto con ${noi.punti} punti`);
+    console.log(`   ${noi.v}V ${noi.n}N ${noi.p}P | Gol: ${noi.gf}-${noi.gs} (${noi.gf - noi.gs > 0 ? '+' : ''}${noi.gf - noi.gs})`);
+  }
+}
+
+async function main() {
+  console.log('🔄 Aggiornamento dati da romagnasport.com...');
+
+  let failed = false;
+  for (const team of TEAMS) {
+    try {
+      await updateTeam(team);
+    } catch (err) {
+      failed = true;
+      console.error(`❌ ${team.label} - Errore:`, err.message);
+      console.log('💡 Se il formato è cambiato, aggiorna i file manualmente');
+    }
+  }
+  console.log('');
+  if (failed) process.exit(1);
 }
 
 main();
