@@ -36,7 +36,7 @@ const isActive = (href: string) => currentPath.startsWith(href);
   </div>
 
   <nav id="mobile-menu" aria-label="Principale" class="mobile-menu lg:hidden" inert>
-    <div class="overflow-hidden">
+    <div class="menu-scroll">
       <ul class="shell pb-8 pt-2">
         {[{ href: '/', label: 'Home' }, ...navLinks].map((link) => {
           const active = link.href === '/' ? currentPath === '/' : isActive(link.href);
@@ -97,6 +97,9 @@ const isActive = (href: string) => currentPath.startsWith(href);
   .mobile-menu.open {
     grid-template-rows: 1fr;
     visibility: visible;
+  }
+
+  .menu-scroll {
     max-height: calc(100dvh - 4.5rem);
     overflow-y: auto;
   }
