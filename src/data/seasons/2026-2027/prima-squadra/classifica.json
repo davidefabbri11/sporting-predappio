@@ -179,5 +179,40 @@
       "gs": 27
     }
   ],
-  "marcatori": []
+  "marcatori": [
+    {
+      "nome": "Nicolò De Pascalis",
+      "gol": 5,
+      "rigori": 2
+    },
+    {
+      "nome": "Alessio Ambrogetti",
+      "gol": 4,
+      "rigori": 1
+    },
+    {
+      "nome": "Abdoul Aziz Bance",
+      "gol": 2
+    },
+    {
+      "nome": "Francesco Casadei",
+      "gol": 2
+    },
+    {
+      "nome": "Mattia Valentini",
+      "gol": 2
+    },
+    {
+      "nome": "Abdoul Rachid Bance",
+      "gol": 1
+    },
+    {
+      "nome": "Matteo Bastianelli",
+      "gol": 1
+    },
+    {
+      "nome": "Marfella",
+      "gol": 1
+    }
+  ]
 }

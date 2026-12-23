@@ -36,20 +36,10 @@ const TEAMS = [
 // (1-2 days off) are not reflected, so only larger shifts count as reschedules
 const MAX_IGNORED_DATE_SHIFT_DAYS = 2;
 
-// Map abbreviated names → full names for Sporting players
+// Players the source lists surname first when they have no profile page
 const PLAYER_NAMES = {
-  'Ambrogetti A.': 'Alessio Ambrogetti',
-  'Valentini M.': 'Mattia Valentini',
-  'Camanzi C.': 'Cesare Camanzi',
-  'Valtancoli D.': 'Davide Valtancoli',
-  'Argentino G.': 'Glauco Argentino',
-  'Charaf A.': 'Abdessamad Charaf',
-  'Tani G.': 'Giovanni Tani',
-  'Casadei F.': 'Francesco Casadei',
-  'Milandri R.': 'Riccardo Milandri',
-  'Passero F.': 'Filippo Passero',
-  'Rafelli N.': 'Nicola Rafelli',
-  'Sansovini N.': 'Nicola Sansovini',
+  'Bance Abdoul Aziz': 'Abdoul Aziz Bance',
+  'Turroni Fabio': 'Fabio Turroni',
 };
 
 const SEASON_DIR = path.join(__dirname, '..', 'src', 'data', 'seasons', CONFIG.seasonFolder);
@@ -175,24 +165,18 @@ function parseGiornata(html) {
 // ── Parse marcatori ───────────────────────────────────────────
 
 function parseMarcatori(html) {
+  // Own goals are listed in a second table with the same markup
+  const table = html.split('Auto-marcatori <')[0];
+  // Three consecutive columns: name, team, "4 (1 su rigore)"
+  const rowRegex = /<div class="col-12 col-lg-4">([\s\S]*?)<\/div>\s*<div class="col-12 col-lg-4">[\s\S]*?<\/div>\s*<div class="col-12 col-lg-4">([\s\S]*?)<\/div>/g;
   const marcatori = [];
-  const rowRegex = /<tr[^>]*>([\s\S]*?)<\/tr>/gi;
-  let match;
 
-  while ((match = rowRegex.exec(html)) !== null) {
-    const cells = extractCells(match[1]);
-    if (cells.length >= 2) {
-      const nome = cells[0];
-      const gol = parseInt(cells[1]);
-      if (nome && !isNaN(gol) && gol > 0 && !nome.includes('Giocatore') && !nome.includes('Totale')) {
-        const entry = { nome, gol };
-        if (cells.length >= 3) {
-          const rigori = parseInt(cells[2]);
-          if (!isNaN(rigori) && rigori > 0) entry.rigori = rigori;
-        }
-        marcatori.push(entry);
-      }
-    }
+  for (const [, nome, reti] of table.matchAll(rowRegex)) {
+    const entry = { nome: stripHtml(nome), gol: parseInt(stripHtml(reti)) };
+    if (!entry.gol) continue;
+    const rigori = reti.match(/\((\d+) su rigore\)/);
+    if (rigori) entry.rigori = parseInt(rigori[1]);
+    marcatori.push(entry);
   }
 
   return marcatori.sort((a, b) => b.gol - a.gol);
@@ -253,84 +237,40 @@ function parseMatchResults(html) {
   return results;
 }
 
-// ── Parse tabellino marcatori ─────────────────────────────────
+// ── Parse scorers of a single match ───────────────────────────
 
-function parseTabellino(html) {
-  // Extract teams from title: "romagnasport.com - tabellino TEAM1 - TEAM2"
-  const titleMatch = html.match(/<title>([^<]+)<\/title>/i);
-  let casa = '', trasferta = '';
-  if (titleMatch) {
-    const title = titleMatch[1]
-      .replace(/romagnasport\.com\s*[-–]\s*/i, '')
-      .replace(/^tabellino\s*/i, '')
-      .trim();
-    const parts = title.split(/\s*[-–]\s*/);
-    if (parts.length >= 2) {
-      casa = parts[0].trim();
-      trasferta = parts[parts.length - 1].trim();
-    }
-  }
+/** Round number → id used by the source's round pages */
+function parseGiornate(html) {
+  const select = html.match(/data-giornate-selectbox[\s\S]*?<\/select>/);
+  const options = select ? select[0].matchAll(/value="(\d+)"[^>]*>\s*(\d+)a giornata/g) : [];
+  return new Map([...options].map(([, id, numero]) => [parseInt(numero), id]));
+}
 
-  // Extract marcatori section
-  // Format: "XX' LastName F. [su rigore] (TeamAbbrev), ..."
-  const text = html
-    .replace(/<script[\s\S]*?<\/script>/gi, '')
-    .replace(/<style[\s\S]*?<\/style>/gi, '')
-    .replace(/<br\s*\/?>/gi, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&');
+/** "<a>Name</a> 16' (R) <br />": (R) is a penalty, (A) an own goal, listed under the side that benefits */
+function parseGoals(cellHtml) {
+  return cellHtml
+    .split(/<br\s*\/?>/)
+    .map((line) => stripHtml(line).replace(/\s+/g, ' '))
+    .filter(Boolean)
+    .map((line) => {
+      const minuto = line.match(/(\d+)'(?:\s|$)/);
+      const nome = line.replace(/\((R|A)\)/g, '').replace(/\d+'(?=\s|$)/, '').trim();
+      const entry = { nome: PLAYER_NAMES[nome] || nome };
+      if (minuto && parseInt(minuto[1]) > 0) entry.minuto = parseInt(minuto[1]);
+      if (line.includes('(R)')) entry.rigore = true;
+      if (line.includes('(A)')) entry.autorete = true;
+      return entry;
+    });
+}
 
-  const giornataMatch = text.match(/(\d+)a giornata/);
-  const giornata = giornataMatch ? parseInt(giornataMatch[1]) : null;
-
-  const marcatoriMatch = text.match(/Marcatori:\s*([\s\S]*?)(?:\.\s*$|\.\s+[A-Z]|\n\n)/m);
-  if (!marcatoriMatch) return { giornata, casa, trasferta, marcatoriCasa: [], marcatoriTrasferta: [] };
-
-  const marcatoriText = marcatoriMatch[1].replace(/\s+/g, ' ').trim();
-
-  // Parse individual goal entries
-  // Pattern: "XX' Name [su rigore] (Abbrev)"
-  const goalRegex = /(\d+(?:\+\d+)?)['']\s+([^(]+?)\s*(?:su rigore\s*)?\(([^)]+)\)/g;
-  const marcatoriCasa = [];
-  const marcatoriTrasferta = [];
-
-  let g;
-  while ((g = goalRegex.exec(marcatoriText)) !== null) {
-    const minStr = g[1];
-    let minuto;
-    if (minStr.includes('+')) {
-      const [base, extra] = minStr.split('+');
-      minuto = parseInt(base) + parseInt(extra);
-    } else {
-      minuto = parseInt(minStr);
-    }
-
-    const rawName = g[2].trim().replace(/,\s*$/, '');
-    const teamAbbrev = g[3].trim();
-    const isRigore = /su rigore/.test(g[0]);
-    const isAutorete = /autogol|autorete|aut\./i.test(g[0]);
-
-    // Determine if this goal is for casa or trasferta
-    const casaAbbrev = casa.substring(0, 3);
-    const isForCasa = teamAbbrev.substring(0, 3).toLowerCase() === casaAbbrev.substring(0, 3).toLowerCase();
-
-    // Resolve full name for Sporting players
-    const fullName = PLAYER_NAMES[rawName] || rawName;
-
-    // "0'" means the minute is unknown
-    const entry = minuto > 0 ? { nome: fullName, minuto } : { nome: fullName };
-    if (isRigore) entry.rigore = true;
-    if (isAutorete) entry.autorete = true;
-
-    if (isForCasa) {
-      marcatoriCasa.push(entry);
-    } else {
-      marcatoriTrasferta.push(entry);
-    }
-  }
-
-  return { giornata, casa, trasferta, marcatoriCasa, marcatoriTrasferta };
+function parseMarcatoriPartita(html, idSquadra) {
+  const row = html.match(new RegExp(`<tr class="[^"]*id-sq-focused-${idSquadra} [^"]*" id="tr_ris_(\\d+)"`));
+  if (!row) return null;
+  const body = html.match(new RegExp(`id="marcatori_${row[1]}"[^>]*>([\\s\\S]*?)</tbody>`));
+  if (!body) return null;
+  const cells = [...body[1].matchAll(/<td class="text-table-top">([\s\S]*?)<\/td>/g)];
+  if (cells.length < 2) return null;
+  return { marcatoriCasa: parseGoals(cells[0][1]), marcatoriTrasferta: parseGoals(cells[1][1]) };
 }
 
 // ── Merge results into existing matches.json ──────────────────
@@ -383,43 +323,14 @@ function mergeMatchResults(existingMatches, scrapedResults) {
   return updatedResults + updatedDates;
 }
 
-// ── Merge tabellino data into matches.json ──────────────────
+// ── Merge scorers into a match ────────────────────────────────
 
-function mergeTabellini(existingMatches, tabelliniData) {
-  let updated = 0;
-
-  for (const partita of existingMatches.partite) {
-    if (partita.risultato === null) continue;
-    // Skip if already has marcatori
-    if (partita.marcatoriCasa && partita.marcatoriCasa.length > 0) continue;
-    if (partita.marcatoriTrasferta && partita.marcatoriTrasferta.length > 0) continue;
-
-    const tab = tabelliniData.find((t) => {
-      if (t.giornata !== null) return t.giornata === partita.giornata;
-      return teamsMatch(t.casa, partita.casa) && teamsMatch(t.trasferta, partita.trasferta);
-    });
-
-    if (tab && (tab.marcatoriCasa.length > 0 || tab.marcatoriTrasferta.length > 0)) {
-      partita.marcatoriCasa = tab.marcatoriCasa;
-      partita.marcatoriTrasferta = tab.marcatoriTrasferta;
-      updated++;
-    }
-  }
-
-  return updated;
-}
-
-// ── Find tabellino links from classifica page ─────────────────
-
-function findTabellinoIds(html) {
-  // Look for tabellino.php?id_partita=XXXXX links
-  const ids = [];
-  const linkRegex = /tabellino\.php\?id_partita=(\d+)/g;
-  let m;
-  while ((m = linkRegex.exec(html)) !== null) {
-    ids.push(parseInt(m[1]));
-  }
-  return [...new Set(ids)]; // Deduplicate
+/** Returns false, leaving the match untouched, when the scorers don't add up to the result */
+function mergeMarcatori(partita, { marcatoriCasa, marcatoriTrasferta }) {
+  if (`${marcatoriCasa.length}-${marcatoriTrasferta.length}` !== partita.risultato) return false;
+  partita.marcatoriCasa = marcatoriCasa;
+  partita.marcatoriTrasferta = marcatoriTrasferta;
+  return true;
 }
 
 // ── Main ──────────────────────────────────────────────────────
@@ -431,7 +342,7 @@ async function updateTeam(team) {
 
   console.log(`\n══ ${team.label} ══`);
 
-  // ── 1. Classifica (also the source of the current round's tabellino links) ──
+  // ── 1. Classifica (also the source of the round ids) ──
   const classificaUrl = `https://www.romagnasport.com/tuttocalcio/classifica.php?gir=${team.idGirone}&anno=${CONFIG.anno}`;
   console.log('📊 Scaricando classifica...');
   const classificaHtml = await fetchUrl(classificaUrl);
@@ -494,33 +405,29 @@ async function updateTeam(team) {
     }
   }
 
-  // ── 4. Tabellini (marcatori per partita) ──
-  const tabellinoIds = findTabellinoIds(classificaHtml);
-  console.log(`\n📋 Trovati ${tabellinoIds.length} tabellino link nella pagina classifica`);
+  // ── 4. Marcatori per partita ──
+  const giornate = parseGiornate(classificaHtml);
+  const senzaMarcatori = (existingMatches?.partite ?? []).filter(
+    (p) => p.risultato !== null && p.risultato !== '0-0' && !p.marcatoriCasa?.length && !p.marcatoriTrasferta?.length
+  );
+  console.log(`\n📋 ${senzaMarcatori.length} partite senza marcatori`);
 
-  // Only keep tabellini that involve Sporting Predappio
-  const tabelliniData = [];
-  for (const id of tabellinoIds) {
-    try {
-      const tabUrl = `https://www.romagnasport.com/tabellino.php?id_partita=${id}`;
-      const tabHtml = await fetchUrl(tabUrl);
-      if (tabHtml.includes('Sporting')) {
-        const tabData = parseTabellino(tabHtml);
-        if (tabData.marcatoriCasa.length > 0 || tabData.marcatoriTrasferta.length > 0) {
-          tabelliniData.push(tabData);
-          console.log(`   ✅ ${tabData.casa} vs ${tabData.trasferta}`);
-        }
-      }
-    } catch (err) {
-      // Ignore errors for individual tabellini
+  for (const partita of senzaMarcatori) {
+    const label = `G${partita.giornata} ${partita.casa} vs ${partita.trasferta}`;
+    const idGiornata = giornate.get(partita.giornata);
+    if (!idGiornata) {
+      console.log(`   ⚠️  ${label}: giornata non trovata online`);
+      continue;
     }
-  }
-
-  if (tabelliniData.length > 0 && existingMatches) {
-    const updatedTab = mergeTabellini(existingMatches, tabelliniData);
-    if (updatedTab > 0) {
+    const url = `https://www.romagnasport.com/ajax/get_giornata_new.php?id_giornata=${idGiornata}&anno=${CONFIG.anno}&gir=${team.idGirone}`;
+    const trovati = parseMarcatoriPartita(await fetchUrl(url), team.idSquadra);
+    if (!trovati) {
+      console.log(`   ℹ️  ${label}: marcatori non pubblicati`);
+    } else if (mergeMarcatori(partita, trovati)) {
       matchesModified = true;
-      console.log(`   💾 ${updatedTab} tabellini aggiornati`);
+      console.log(`   ✅ ${label}`);
+    } else {
+      console.log(`   ⚠️  ${label}: i marcatori non corrispondono al risultato ${partita.risultato}, ignorati`);
     }
   }
 
@@ -555,4 +462,6 @@ async function main() {
   if (failed) process.exit(1);
 }
 
-main();
+if (require.main === module) main();
+
+module.exports = { parseGiornate, parseMarcatori, parseMarcatoriPartita, mergeMarcatori };

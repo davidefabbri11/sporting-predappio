@@ -1,0 +1,22 @@
+---
+import type { Marcatore } from '../lib/seasons';
+
+interface Props {
+  marcatori: Marcatore[];
+}
+
+const { marcatori } = Astro.props;
+const max = Math.max(...marcatori.map((m) => m.gol));
+---
+
+<ol class="space-y-2.5">
+  {marcatori.map((m) => (
+    <li>
+      <p class="flex justify-between gap-4">
+        <span>{m.nome}{m.rigori && <span class="text-sm text-muted"> ({m.rigori} su rigore)</span>}</span>
+        <strong class="tabular-nums">{m.gol}</strong>
+      </p>
+      <i class="block h-1.5 bg-azure" style={`width:${(m.gol / max) * 100}%`}></i>
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,22 @@
+---
+import PageHeader from './PageHeader.astro';
+import SeasonSwitcher from './SeasonSwitcher.astro';
+import YouthList from './YouthList.astro';
+import { getSeasonLabel, getSeasonManifest } from '../lib/seasons';
+
+interface Props {
+  seasonId: string;
+}
+
+const { seasonId } = Astro.props;
+const responsabile = getSeasonManifest(seasonId)?.responsabileGiovanili;
+---
+
+<PageHeader title="Settore giovanile" subtitle={`Stagione ${getSeasonLabel(seasonId)}`}>
+  <SeasonSwitcher currentSeasonId={seasonId} basePath="/settore-giovanile" />
+</PageHeader>
+<section class="shell py-12 md:py-16">
+  <h2 class="h-section mb-6">Le squadre</h2>
+  <YouthList seasonId={seasonId} />
+  {responsabile && <p class="border-t-2 border-line pt-6">{responsabile.ruolo}: <strong>{responsabile.nome}</strong></p>}
+</section>

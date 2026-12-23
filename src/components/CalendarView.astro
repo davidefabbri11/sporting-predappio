@@ -1,99 +1,164 @@
 ---
-import MatchCard from './MatchCard.astro';
-import type { MatchData } from '../lib/seasons';
+import MatchRow from './MatchRow.astro';
+import SeasonChart from './SeasonChart.astro';
+import ClassificaView from './ClassificaView.astro';
+import Marcatori from './Marcatori.astro';
+import { groupByMonth, nextMatch, scorerRanking } from '../lib/matches';
+import type { ClassificaData, MatchData } from '../lib/seasons';
 
 interface Props {
-  matchData: MatchData;
+  matchData: MatchData | null;
+  classifica?: ClassificaData | null;
 }
 
-const { matchData } = Astro.props;
+const { matchData, classifica } = Astro.props;
+const partite = matchData?.partite ?? [];
+const marcatori = scorerRanking(partite, classifica?.marcatori);
+const hasSidebar = Boolean(classifica) || marcatori.length > 0;
+const next = nextMatch(partite);
+const hasPlayed = partite.some((m) => m.risultato !== null);
+const hasToPlay = partite.some((m) => m.risultato === null);
 
-const partite = matchData.partite;
-const prossime = partite.filter(p => p.risultato === null && !p.nota).sort((a, b) => a.data.localeCompare(b.data));
-const rinviate = partite.filter(p => p.risultato === null && p.nota);
-const giocate = partite.filter(p => p.risultato !== null).reverse();
+const filters = [
+  { id: 'tutte', label: 'Tutte' },
+  ...(hasPlayed && hasToPlay ? [{ id: 'giocate', label: 'Giocate' }, { id: 'da-giocare', label: 'Da giocare' }] : []),
+  { id: 'casa', label: 'In casa' },
+  { id: 'trasferta', label: 'In trasferta' },
+];
 ---
 
-<!-- Info Campionato -->
-<section class="py-6 bg-white border-b border-gray-100">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6">
-    <div class="flex flex-wrap items-center justify-center gap-6 text-sm">
-      <div class="flex items-center gap-2">
-        <div class="w-7 h-7 bg-azzurro-50 rounded-lg flex items-center justify-center">
-          <svg class="w-3.5 h-3.5 text-azzurro-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-        </div>
-        <span class="text-gray-600"><strong class="text-gray-900">{matchData.campionato.nome}</strong></span>
-      </div>
-      <div class="flex items-center gap-2">
-        <div class="w-7 h-7 bg-azzurro-50 rounded-lg flex items-center justify-center">
-          <svg class="w-3.5 h-3.5 text-azzurro-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-          </svg>
-        </div>
-        <span class="text-gray-600">{matchData.campionato.regione}</span>
-      </div>
-      <div class="flex items-center gap-2">
-        <div class="w-7 h-7 bg-azzurro-50 rounded-lg flex items-center justify-center">
-          <svg class="w-3.5 h-3.5 text-azzurro-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-          </svg>
-        </div>
-        <span class="text-gray-600">{matchData.campionato.girone}</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Prossime Partite -->
-{prossime.length > 0 && (
-  <section class="py-14 bg-[#fafbfc]">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      <div class="flex items-center gap-3 mb-8 reveal">
-        <div class="w-1 h-8 bg-gradient-to-b from-azzurro-400 to-azzurro-600 rounded-full"></div>
-        <h2 class="font-heading font-extrabold text-2xl md:text-3xl tracking-wide">Prossime Partite</h2>
-        <span class="text-sm text-gray-300 font-medium ml-1">({prossime.length})</span>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 reveal stagger-children">
-        {prossime.map(match => (
-          <MatchCard {...match} />
-        ))}
-      </div>
-    </div>
+{partite.length === 0 ? (
+  <section class="shell py-20">
+    <h2 class="h-section mb-3">Calendario in arrivo</h2>
+    <p class="max-w-prose">Le partite compariranno qui appena pubblicate.</p>
   </section>
+) : (
+  <Fragment>
+    {hasPlayed && (
+      <section class="bg-night-raised py-12 md:py-16">
+        <div class="shell">
+          <h2 class="h-section mb-6">La stagione, gol per gol</h2>
+          <SeasonChart partite={partite} />
+        </div>
+      </section>
+    )}
+
+    <div class:list={['shell py-12 md:py-16 grid gap-x-16 gap-y-14', hasSidebar && 'lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] items-start']}>
+      <section id="partite" class:list={[!hasSidebar && 'max-w-3xl']}>
+        <h2 class="h-section mb-5">Partite</h2>
+        <match-list class="block">
+          <div class="filters" role="group" aria-label="Filtra le partite" hidden>
+            {filters.map((f, i) => (
+              <button type="button" data-filter={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>
+            ))}
+          </div>
+          {next && (
+            <p class="mt-4"><a href="#prossima" class="link" data-jump>Vai alla prossima partita</a></p>
+          )}
+          {groupByMonth(partite).map((month) => (
+            <section data-month>
+              <h3 class="month">{month.label}</h3>
+              <ul>{month.partite.map((m) => <MatchRow match={m} isNext={m === next} />)}</ul>
+            </section>
+          ))}
+        </match-list>
+      </section>
+
+      {hasSidebar && (
+        <div class="space-y-14 max-lg:order-first">
+          {classifica && (
+            <section id="classifica">
+              <h2 class="h-section mb-3">Classifica</h2>
+              <ClassificaView data={classifica} />
+            </section>
+          )}
+          {marcatori.length > 0 && (
+            <section id="marcatori">
+              <h2 class="h-section mb-5">Marcatori</h2>
+              <Marcatori marcatori={marcatori} />
+            </section>
+          )}
+        </div>
+      )}
+    </div>
+  </Fragment>
 )}
 
-<!-- Risultati -->
-{giocate.length > 0 && (
-  <section class="py-14 bg-white relative">
-    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent"></div>
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      <div class="flex items-center gap-3 mb-8 reveal">
-        <div class="w-1 h-8 bg-gradient-to-b from-gray-300 to-gray-500 rounded-full"></div>
-        <h2 class="font-heading font-extrabold text-2xl md:text-3xl tracking-wide">Risultati</h2>
-        <span class="text-sm text-gray-300 font-medium ml-1">({giocate.length})</span>
-      </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 reveal stagger-children">
-        {giocate.map(match => (
-          <MatchCard {...match} />
-        ))}
-      </div>
-    </div>
-  </section>
-)}
+<style>
+  .filters:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
 
-<!-- Messaggio se vuoto -->
-{partite.length === 0 && (
-  <section class="py-24 bg-white">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-      <div class="w-18 h-18 bg-gray-50 rounded-2xl flex items-center justify-center mx-auto mb-5 border border-gray-100">
-        <svg class="w-9 h-9 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
-      </div>
-      <h3 class="font-heading font-bold text-2xl text-gray-900 mb-3">Calendario in aggiornamento</h3>
-      <p class="text-gray-400">Il calendario delle partite verrà aggiornato presto. Seguici sui social per restare informato!</p>
-    </div>
-  </section>
-)}
+  .filters button {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    font-weight: 600;
+    background: theme('colors.night.raised');
+    transition: background-color 0.15s;
+  }
+
+  .filters button:hover {
+    background: theme('colors.line');
+  }
+
+  .filters button[aria-pressed='true'] {
+    background: theme('colors.azure.DEFAULT');
+    color: theme('colors.night.DEFAULT');
+  }
+
+  .month {
+    margin-top: 2.25rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid theme('colors.line');
+    font-size: 1.25rem;
+  }
+
+  .month::first-letter {
+    text-transform: uppercase;
+  }
+</style>
+
+<script>
+  const tests: Record<string, (d: DOMStringMap) => boolean> = {
+    tutte: () => true,
+    giocate: (d) => 'giocata' in d,
+    'da-giocare': (d) => !('giocata' in d),
+    casa: (d) => 'casa' in d,
+    trasferta: (d) => !('casa' in d),
+  };
+
+  class MatchList extends HTMLElement {
+    connectedCallback() {
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+      const months = [...this.querySelectorAll<HTMLElement>('[data-month]')];
+      this.querySelector<HTMLElement>('.filters')!.hidden = false;
+
+      const apply = (id: string) => {
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
+        for (const month of months) {
+          const rows = [...month.querySelectorAll<HTMLElement>('[data-match]')];
+          rows.forEach((row) => (row.hidden = !tests[id](row.dataset)));
+          month.hidden = rows.every((row) => row.hidden);
+        }
+      };
+
+      buttons.forEach((b) =>
+        b.addEventListener('click', () => {
+          const run = () => apply(b.dataset.filter!);
+          const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (document.startViewTransition && !still) document.startViewTransition(run);
+          else run();
+        })
+      );
+
+      // The next match may be filtered out: bring it back before jumping
+      this.querySelector('[data-jump]')?.addEventListener('click', () => {
+        if (document.getElementById('prossima')?.hidden) apply('tutte');
+      });
+    }
+  }
+
+  customElements.define('match-list', MatchList);
+</script>

@@ -33,11 +33,11 @@
       "marcatoriCasa": [],
       "marcatoriTrasferta": [
         {
-          "nome": "Vecchi G.",
+          "nome": "Giovanni Vecchi",
           "minuto": 11
         },
         {
-          "nome": "Giannuzzo M.",
+          "nome": "Michael Giannuzzo",
           "minuto": 73
         }
       ]
@@ -52,13 +52,13 @@
       "luogo": "Faenza Stadio Neri",
       "marcatoriCasa": [
         {
-          "nome": "Righini",
+          "nome": "Pietro Righini",
           "minuto": 79
         }
       ],
       "marcatoriTrasferta": [
         {
-          "nome": "Bance A.",
+          "nome": "Abdoul Aziz Bance",
           "minuto": 84
         }
       ]
@@ -70,7 +70,18 @@
       "casa": "Sporting Predappio",
       "trasferta": "Classe",
       "risultato": "2-0",
-      "luogo": "Stadio Strocchi-Cavazzoni"
+      "luogo": "Stadio Strocchi-Cavazzoni",
+      "marcatoriCasa": [
+        {
+          "nome": "Nicolò De Pascalis",
+          "minuto": 6
+        },
+        {
+          "nome": "Alessio Ambrogetti",
+          "minuto": 81
+        }
+      ],
+      "marcatoriTrasferta": []
     },
     {
       "giornata": 5,
@@ -79,7 +90,20 @@
       "casa": "Porto Fuori Calcio A.S.D.",
       "trasferta": "Sporting Predappio",
       "risultato": "1-1",
-      "luogo": "Porto Fuori Miserocchi"
+      "luogo": "Porto Fuori Miserocchi",
+      "marcatoriCasa": [
+        {
+          "nome": "Alessio Ambrogetti",
+          "minuto": 83,
+          "autorete": true
+        }
+      ],
+      "marcatoriTrasferta": [
+        {
+          "nome": "Francesco Casadei",
+          "minuto": 14
+        }
+      ]
     },
     {
       "giornata": 6,
@@ -88,7 +112,25 @@
       "casa": "Sporting Predappio",
       "trasferta": "Vis RF Faventia",
       "risultato": "1-2",
-      "luogo": "Stadio Strocchi-Cavazzoni"
+      "luogo": "Stadio Strocchi-Cavazzoni",
+      "marcatoriCasa": [
+        {
+          "nome": "Alessio Ambrogetti",
+          "minuto": 16,
+          "rigore": true
+        }
+      ],
+      "marcatoriTrasferta": [
+        {
+          "nome": "Fabio Turroni",
+          "minuto": 24,
+          "autorete": true
+        },
+        {
+          "nome": "Antonio Salomone",
+          "minuto": 32
+        }
+      ]
     },
     {
       "giornata": 7,
@@ -97,7 +139,22 @@
       "casa": "San Vittore",
       "trasferta": "Sporting Predappio",
       "risultato": "3-0",
-      "luogo": "S.Vittore Benedetti"
+      "luogo": "S.Vittore Benedetti",
+      "marcatoriCasa": [
+        {
+          "nome": "Lorenzo Dall'Agata",
+          "minuto": 58
+        },
+        {
+          "nome": "Lorenzo Farneti",
+          "minuto": 65
+        },
+        {
+          "nome": "Davide Pieri",
+          "minuto": 89
+        }
+      ],
+      "marcatoriTrasferta": []
     },
     {
       "giornata": 8,
@@ -106,7 +163,24 @@
       "casa": "Sporting Predappio",
       "trasferta": "Riolese Sportiva",
       "risultato": "2-1",
-      "luogo": "Stadio Strocchi-Cavazzoni"
+      "luogo": "Stadio Strocchi-Cavazzoni",
+      "marcatoriCasa": [
+        {
+          "nome": "Francesco Casadei",
+          "minuto": 19
+        },
+        {
+          "nome": "Nicolò De Pascalis",
+          "minuto": 47
+        }
+      ],
+      "marcatoriTrasferta": [
+        {
+          "nome": "Santiago Ferretti",
+          "minuto": 45,
+          "rigore": true
+        }
+      ]
     },
     {
       "giornata": 9,
@@ -115,7 +189,27 @@
       "casa": "Vecchiazzano",
       "trasferta": "Sporting Predappio",
       "risultato": "2-2",
-      "luogo": "Vecchiazzano Treossi"
+      "luogo": "Vecchiazzano Treossi",
+      "marcatoriCasa": [
+        {
+          "nome": "Gianni Rinaldini",
+          "minuto": 48
+        },
+        {
+          "nome": "Abdoul Fathabou Dabre",
+          "minuto": 75
+        }
+      ],
+      "marcatoriTrasferta": [
+        {
+          "nome": "Abdoul Rachid Bance",
+          "minuto": 11
+        },
+        {
+          "nome": "Alessio Ambrogetti",
+          "minuto": 15
+        }
+      ]
     },
     {
       "giornata": 10,
@@ -124,7 +218,23 @@
       "casa": "Sporting Predappio",
       "trasferta": "Meldola",
       "risultato": "3-0",
-      "luogo": "Stadio Strocchi-Cavazzoni"
+      "luogo": "Stadio Strocchi-Cavazzoni",
+      "marcatoriCasa": [
+        {
+          "nome": "Nicolò De Pascalis",
+          "minuto": 61,
+          "rigore": true
+        },
+        {
+          "nome": "Mattia Valentini",
+          "minuto": 65
+        },
+        {
+          "nome": "Mattia Valentini",
+          "minuto": 83
+        }
+      ],
+      "marcatoriTrasferta": []
     },
     {
       "giornata": 11,
@@ -142,7 +252,22 @@
       "casa": "Fosso Ghiaia",
       "trasferta": "Sporting Predappio",
       "risultato": "3-0",
-      "luogo": "Lido di Savio Comunale"
+      "luogo": "Lido di Savio Comunale",
+      "marcatoriCasa": [
+        {
+          "nome": "Cristian Benini",
+          "minuto": 50
+        },
+        {
+          "nome": "Boris Balaj",
+          "minuto": 70
+        },
+        {
+          "nome": "Alberto Foresio",
+          "minuto": 75
+        }
+      ],
+      "marcatoriTrasferta": []
     },
     {
       "giornata": 13,
@@ -151,7 +276,19 @@
       "casa": "Sporting Predappio",
       "trasferta": "Rumagna",
       "risultato": "1-1",
-      "luogo": "Stadio Strocchi-Cavazzoni"
+      "luogo": "Stadio Strocchi-Cavazzoni",
+      "marcatoriCasa": [
+        {
+          "nome": "Nicolò De Pascalis",
+          "minuto": 40
+        }
+      ],
+      "marcatoriTrasferta": [
+        {
+          "nome": "Lorenzo Del Vecchio",
+          "minuto": 77
+        }
+      ]
     },
     {
       "giornata": 14,
@@ -160,7 +297,27 @@
       "casa": "Savio Calcio A.S.D.",
       "trasferta": "Sporting Predappio",
       "risultato": "2-2",
-      "luogo": "Savio di Cervia Marchetti"
+      "luogo": "Savio di Cervia Marchetti",
+      "marcatoriCasa": [
+        {
+          "nome": "Matteo Belleffi",
+          "minuto": 65
+        },
+        {
+          "nome": "Tommaso Savini",
+          "minuto": 80
+        }
+      ],
+      "marcatoriTrasferta": [
+        {
+          "nome": "Abdoul Rachid Bance",
+          "minuto": 6
+        },
+        {
+          "nome": "Matteo Bastianelli",
+          "minuto": 90
+        }
+      ]
     },
     {
       "giornata": 15,
@@ -169,7 +326,30 @@
       "casa": "Sporting Predappio",
       "trasferta": "Modigliana Calcio",
       "risultato": "2-2",
-      "luogo": "Stadio Strocchi-Cavazzoni"
+      "luogo": "Stadio Strocchi-Cavazzoni",
+      "marcatoriCasa": [
+        {
+          "nome": "Marfella",
+          "minuto": 35
+        },
+        {
+          "nome": "Nicolò De Pascalis",
+          "minuto": 61,
+          "rigore": true
+        }
+      ],
+      "marcatoriTrasferta": [
+        {
+          "nome": "Salvatore Pellegrino",
+          "minuto": 29,
+          "rigore": true
+        },
+        {
+          "nome": "Simone Romano",
+          "minuto": 77,
+          "rigore": true
+        }
+      ]
     },
     {
       "giornata": 16,

@@ -1,0 +1,45 @@
+---
+interface Props {
+  nome: string;
+  ruolo?: string;
+  foto?: string;
+}
+
+const { nome, ruolo, foto } = Astro.props;
+const initials = nome.split(' ').map((p) => p[0]).slice(0, 2).join('');
+---
+
+<li class="person">
+  {foto
+    ? <img src={foto} alt="" width="80" height="96" loading="lazy" />
+    : <span class="initials" aria-hidden="true">{initials}</span>}
+  <p class="leading-snug">
+    <strong class="block font-bold">{nome}</strong>
+    {ruolo && <span class="text-muted">{ruolo}</span>}
+  </p>
+</li>
+
+<style>
+  .person {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  img, .initials {
+    flex: none;
+    width: 5rem;
+    height: 6rem;
+    object-fit: cover;
+    object-position: top;
+    background: theme('colors.night.raised');
+  }
+
+  .initials {
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: theme('colors.azure.light');
+  }
+</style>
