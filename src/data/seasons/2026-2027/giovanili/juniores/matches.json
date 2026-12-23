@@ -94,12 +94,35 @@
     },
     {
       "giornata": 8,
-      "data": "2026-11-14",
+      "data": "2026-12-12",
       "ora": "15:00",
       "casa": "Junior Rumagna F.C.",
       "trasferta": "Sporting Predappio",
-      "risultato": null,
-      "luogo": "Budrio di Cesena"
+      "risultato": "1-5",
+      "luogo": "Budrio di Cesena",
+      "marcatoriCasa": [
+        {
+          "nome": "Nuti",
+          "minuto": 60
+        }
+      ],
+      "marcatoriTrasferta": [
+        {
+          "nome": "Bance Abdoul Aziz"
+        },
+        {
+          "nome": "Bartoletti"
+        },
+        {
+          "nome": "Coveri"
+        },
+        {
+          "nome": "Coveri"
+        },
+        {
+          "nome": "Coveri"
+        }
+      ]
     },
     {
       "giornata": 9,
@@ -116,7 +139,7 @@
       "ora": "20:00",
       "casa": "Vis RF Faventia",
       "trasferta": "Sporting Predappio",
-      "risultato": null,
+      "risultato": "6-0",
       "luogo": "Faenza Zappi B sintetico"
     },
     {
@@ -125,7 +148,7 @@
       "ora": "16:00",
       "casa": "Sporting Predappio",
       "trasferta": "Borgo Tuliero",
-      "risultato": null,
+      "risultato": "4-0",
       "luogo": "Stadio Strocchi-Cavazzoni"
     },
     {
