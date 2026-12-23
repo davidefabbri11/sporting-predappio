@@ -54,7 +54,18 @@
       "casa": "Sporting Predappio",
       "trasferta": "Santa Sofia",
       "risultato": "0-2",
-      "luogo": "Stadio Strocchi-Cavazzoni"
+      "luogo": "Stadio Strocchi-Cavazzoni",
+      "marcatoriCasa": [],
+      "marcatoriTrasferta": [
+        {
+          "nome": "Anagni",
+          "minuto": 25
+        },
+        {
+          "nome": "Grifoni",
+          "minuto": 35
+        }
+      ]
     },
     {
       "giornata": 4,
@@ -63,7 +74,31 @@
       "casa": "U.S.R.",
       "trasferta": "Sporting Predappio",
       "risultato": "3-2",
-      "luogo": "Casone Rocca S.Casciano Leoni"
+      "luogo": "Casone Rocca S.Casciano Leoni",
+      "marcatoriCasa": [
+        {
+          "nome": "Testoni A.",
+          "minuto": 32
+        },
+        {
+          "nome": "Paulercia",
+          "minuto": 40
+        },
+        {
+          "nome": "Fortunati",
+          "minuto": 71
+        }
+      ],
+      "marcatoriTrasferta": [
+        {
+          "nome": "Elia Coveri",
+          "minuto": 44
+        },
+        {
+          "nome": "Mouhamed Diop",
+          "minuto": 46
+        }
+      ]
     },
     {
       "giornata": 5,
@@ -72,7 +107,20 @@
       "casa": "Sporting Predappio",
       "trasferta": "Pianta",
       "risultato": "2-1",
-      "luogo": "Stadio Strocchi-Cavazzoni"
+      "luogo": "Stadio Strocchi-Cavazzoni",
+      "marcatoriCasa": [
+        {
+          "nome": "Elia Coveri"
+        },
+        {
+          "nome": "Omar Benchekroun"
+        }
+      ],
+      "marcatoriTrasferta": [
+        {
+          "nome": "Vimari"
+        }
+      ]
     },
     {
       "giornata": 6,
@@ -81,7 +129,19 @@
       "casa": "Atletic Frampula A.S.D.",
       "trasferta": "Sporting Predappio",
       "risultato": "0-3",
-      "luogo": "Meldola Sint. Pantieri Gugnoni"
+      "luogo": "Meldola Sint. Pantieri Gugnoni",
+      "marcatoriCasa": [],
+      "marcatoriTrasferta": [
+        {
+          "nome": "Elia Coveri"
+        },
+        {
+          "nome": "Orlando Rossi Albertini"
+        },
+        {
+          "nome": "Omar Benchekroun"
+        }
+      ]
     },
     {
       "giornata": 7,
@@ -90,7 +150,28 @@
       "casa": "Sporting Predappio",
       "trasferta": "Union Sammartinese",
       "risultato": "0-6",
-      "luogo": "Stadio Strocchi-Cavazzoni"
+      "luogo": "Stadio Strocchi-Cavazzoni",
+      "marcatoriCasa": [],
+      "marcatoriTrasferta": [
+        {
+          "nome": "Brui"
+        },
+        {
+          "nome": "Dobrodiy Denis"
+        },
+        {
+          "nome": "Brui"
+        },
+        {
+          "nome": "Brui"
+        },
+        {
+          "nome": "Sozzi"
+        },
+        {
+          "nome": "Leoni"
+        }
+      ]
     },
     {
       "giornata": 8,
@@ -108,19 +189,19 @@
       ],
       "marcatoriTrasferta": [
         {
-          "nome": "Bance Abdoul Aziz"
+          "nome": "Abdoul Aziz Bance"
         },
         {
-          "nome": "Bartoletti"
+          "nome": "Filippo Bartoletti"
         },
         {
-          "nome": "Coveri"
+          "nome": "Elia Coveri"
         },
         {
-          "nome": "Coveri"
+          "nome": "Elia Coveri"
         },
         {
-          "nome": "Coveri"
+          "nome": "Elia Coveri"
         }
       ]
     },
@@ -131,7 +212,19 @@
       "casa": "Sporting Predappio",
       "trasferta": "Around Sport S.r.l.",
       "risultato": "3-0",
-      "luogo": "Stadio Strocchi-Cavazzoni"
+      "luogo": "Stadio Strocchi-Cavazzoni",
+      "marcatoriCasa": [
+        {
+          "nome": "Elia Coveri"
+        },
+        {
+          "nome": "Elia Coveri"
+        },
+        {
+          "nome": "Abdoul Aziz Bance"
+        }
+      ],
+      "marcatoriTrasferta": []
     },
     {
       "giornata": 10,
@@ -140,7 +233,28 @@
       "casa": "Vis RF Faventia",
       "trasferta": "Sporting Predappio",
       "risultato": "6-0",
-      "luogo": "Faenza Zappi B sintetico"
+      "luogo": "Faenza Zappi B sintetico",
+      "marcatoriCasa": [
+        {
+          "nome": "Gaetta"
+        },
+        {
+          "nome": "Gaetta"
+        },
+        {
+          "nome": "Gaetta"
+        },
+        {
+          "nome": "Altini Marco"
+        },
+        {
+          "nome": "Casini Antonio"
+        },
+        {
+          "nome": "Collina Lorenzo"
+        }
+      ],
+      "marcatoriTrasferta": []
     },
     {
       "giornata": 11,
@@ -149,7 +263,22 @@
       "casa": "Sporting Predappio",
       "trasferta": "Borgo Tuliero",
       "risultato": "4-0",
-      "luogo": "Stadio Strocchi-Cavazzoni"
+      "luogo": "Stadio Strocchi-Cavazzoni",
+      "marcatoriCasa": [
+        {
+          "nome": "Elia Coveri"
+        },
+        {
+          "nome": "Elia Coveri"
+        },
+        {
+          "nome": "Elia Coveri"
+        },
+        {
+          "nome": "Filippo Bartoletti"
+        }
+      ],
+      "marcatoriTrasferta": []
     },
     {
       "giornata": 12,
