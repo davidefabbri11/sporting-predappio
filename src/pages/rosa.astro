@@ -1,35 +1,12 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import PageHeader from '../components/PageHeader.astro';
-import SeasonSwitcher from '../components/SeasonSwitcher.astro';
-import RosterView from '../components/RosterView.astro';
-import { getCurrentSeasonId, getSeasonLabel, getFirstTeamRoster, getFirstTeamStaff } from '../lib/seasons';
+import RosterSeason from '../components/RosterSeason.astro';
+import { getCurrentSeasonId, getSeasonLabel } from '../lib/seasons';
 
 const seasonId = getCurrentSeasonId();
 const seasonLabel = getSeasonLabel(seasonId);
-const team = getFirstTeamRoster(seasonId);
-const staff = getFirstTeamStaff(seasonId);
 ---
 
 <Layout title={`Rosa ${seasonLabel} | Sporting Predappio`} description={`La rosa e lo staff tecnico dell'A.S.D. Sporting Predappio per la stagione ${seasonLabel}.`}>
-  <PageHeader title="La Rosa" subtitle={`Stagione ${seasonLabel}`}>
-    <SeasonSwitcher currentSeasonId={seasonId} basePath="/rosa" />
-  </PageHeader>
-
-  <!-- Team Photo -->
-  <section class="py-12 bg-[#fafbfc]">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 reveal">
-      <div class="rounded-3xl overflow-hidden shadow-2xl shadow-gray-200/60 border border-gray-100">
-        <img
-          src="/images/team-photo.jpg"
-          alt={`Foto di squadra Sporting Predappio - Stagione ${seasonLabel}`}
-          class="w-full h-auto object-cover"
-          loading="eager"
-        />
-      </div>
-      <p class="text-center text-gray-400 text-sm mt-4 font-medium">A.S.D. Sporting Predappio — Stagione {seasonLabel}</p>
-    </div>
-  </section>
-
-  <RosterView team={team} staff={staff} />
+  <RosterSeason seasonId={seasonId} />
 </Layout>

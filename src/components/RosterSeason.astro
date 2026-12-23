@@ -1,0 +1,31 @@
+---
+import PageHeader from './PageHeader.astro';
+import SeasonSwitcher from './SeasonSwitcher.astro';
+import RosterView from './RosterView.astro';
+import { getAllSeasons, getCurrentSeasonId, getFirstTeamRoster, getFirstTeamStaff, getSeasonLabel } from '../lib/seasons';
+
+interface Props {
+  seasonId: string;
+}
+
+const { seasonId } = Astro.props;
+const team = getFirstTeamRoster(seasonId);
+const previous = getAllSeasons().findLast((s) => s.id < seasonId && getFirstTeamRoster(s.id).length > 0);
+---
+
+<PageHeader title="La rosa" subtitle={`Stagione ${getSeasonLabel(seasonId)}`}>
+  <SeasonSwitcher currentSeasonId={seasonId} basePath="/rosa" />
+</PageHeader>
+{seasonId === getCurrentSeasonId() && (
+  <img src="/images/team-photo.jpg" width="1449" height="674" alt="Foto di squadra dello Sporting Predappio davanti alla tribuna dello stadio" class="w-full max-w-[90rem] mx-auto" />
+)}
+{team.length === 0 && (
+  <section class="shell py-14">
+    <h2 class="h-section mb-3">Rosa in arrivo</h2>
+    <p>
+      I giocatori di questa stagione non sono ancora stati pubblicati.
+      {previous && <a href={`/rosa/${previous.id}`} class="link">Guarda la rosa {previous.label}</a>}
+    </p>
+  </section>
+)}
+<RosterView team={team} staff={getFirstTeamStaff(seasonId)} />

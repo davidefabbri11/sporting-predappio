@@ -1,0 +1,110 @@
+---
+import type { Match, MatchGoal } from '../lib/seasons';
+import { TEAM_NAME, OUTCOME_LABEL, formatDate, isHome, outcome, score, shortName } from '../lib/matches';
+
+interface Props {
+  match: Match;
+  isNext?: boolean;
+}
+
+const { match, isNext = false } = Astro.props;
+const goals = score(match);
+const esito = outcome(match);
+
+/** "Mattia Valentini 65', 83'", or "Elia Coveri (3)" when the minutes are unknown */
+function scorersText(goals: MatchGoal[]): string {
+  const byPlayer = new Map<string, MatchGoal[]>();
+  for (const g of goals) byPlayer.set(g.nome, [...(byPlayer.get(g.nome) ?? []), g]);
+  return [...byPlayer]
+    .map(([nome, list]) => {
+      if (list.length > 1 && !list.some((g) => g.minuto)) return `${nome} (${list.length})`;
+      const details = list.map((g) => [g.minuto && `${g.minuto}'`, g.rigore && '(rig.)', g.autorete && '(aut.)'].filter(Boolean).join(' '));
+      return `${nome} ${details.filter(Boolean).join(', ')}`.trim();
+    })
+    .join(', ');
+}
+
+const sides = [
+  { nome: match.casa, gol: goals?.[0], marcatori: match.marcatoriCasa ?? [] },
+  { nome: match.trasferta, gol: goals?.[1], marcatori: match.marcatoriTrasferta ?? [] },
+];
+---
+
+<li
+  class:list={['row', isNext && 'next']}
+  id={isNext ? 'prossima' : undefined}
+  data-match
+  data-giocata={goals ? '' : undefined}
+  data-casa={isHome(match) ? '' : undefined}
+  data-date={match.data}
+>
+  <p class="date">
+    <strong>{formatDate(match.data, { weekday: 'short', day: 'numeric' })}</strong>
+    <span>{match.ora}</span>
+  </p>
+
+  <div class="min-w-0">
+    {sides.map((side) => (
+      <Fragment>
+        <p class:list={['side', side.nome === TEAM_NAME ? 'font-extrabold' : 'font-medium']}>
+          <span class="min-w-0">{shortName(side.nome)}</span>
+          {goals && <span class="gol">{side.gol}</span>}
+        </p>
+        {side.marcatori.length > 0 && <p class="mb-1.5 pr-8 text-sm text-azure-light">{scorersText(side.marcatori)}</p>}
+      </Fragment>
+    ))}
+    <p class="mt-1.5 text-sm text-muted">Giornata {match.giornata}, {match.luogo}</p>
+  </div>
+
+  <div class="end">
+    {esito && <span class="esito" data-esito={esito} title={OUTCOME_LABEL[esito]}>{esito}<span class="sr-only">: {OUTCOME_LABEL[esito]}</span></span>}
+    {!goals && match.nota && <span class="text-sm font-semibold text-loss">{match.nota}</span>}
+    {isNext && !match.nota && <span class="text-sm font-semibold">Prossima</span>}
+  </div>
+</li>
+
+<style>
+  .row {
+    display: grid;
+    grid-template-columns: 4.25rem minmax(0, 1fr) auto;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid theme('colors.line');
+  }
+
+  .next {
+    background: theme('colors.night.raised');
+    box-shadow: -1rem 0 0 theme('colors.night.raised'), 1rem 0 0 theme('colors.night.raised');
+    scroll-margin-top: 8rem;
+  }
+
+  .date {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;
+  }
+
+  .date span {
+    font-size: 0.875rem;
+    color: theme('colors.muted');
+  }
+
+  .side {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    line-height: 1.5;
+  }
+
+  .gol {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .end {
+    min-width: 1.75rem;
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 0.75rem;
+  }
+</style>

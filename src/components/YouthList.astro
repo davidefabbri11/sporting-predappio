@@ -1,0 +1,65 @@
+---
+/** The youth teams of a season, each with its latest and next match when there are fixtures */
+import { getSeasonManifest, getYouthMatches, getYouthStaff } from '../lib/seasons';
+import { formatDate, isHome, lastMatch, nextMatch, opponent, outcome } from '../lib/matches';
+
+interface Props {
+  seasonId: string;
+}
+
+const { seasonId } = Astro.props;
+const teams = (getSeasonManifest(seasonId)?.giovanili ?? []).map((cat) => {
+  const partite = getYouthMatches(seasonId, cat.id)?.partite ?? [];
+  const coach = getYouthStaff(seasonId, cat.id).find((s) => s.ruolo === 'Allenatore')?.nome;
+  return { ...cat, coach, last: lastMatch(partite), next: nextMatch(partite) };
+});
+---
+
+<ul>
+  {teams.map((t) => (
+    <li>
+      <a href={`/settore-giovanile/${seasonId}/${t.id}`} class="team">
+        <span>
+          <strong class="block text-xl font-extrabold leading-snug">{t.nome}</strong>
+          <span class="text-muted">Annate {t.annate}</span>
+        </span>
+        {t.coach && <span>Allenatore: {t.coach}</span>}
+        {t.last && (
+          <span class="flex items-start gap-3">
+            <span class="esito mt-0.5" data-esito={outcome(t.last)}>{outcome(t.last)}</span>
+            <span><b class="font-bold">{t.last.risultato}</b> {isHome(t.last) ? 'con' : 'sul campo di'} {opponent(t.last)}</span>
+          </span>
+        )}
+        {t.next && (
+          <span>
+            <span class="block text-sm text-muted">{formatDate(t.next.data, { weekday: 'short', day: 'numeric', month: 'long' })}, {t.next.ora}</span>
+            {opponent(t.next)} {isHome(t.next) ? 'in casa' : 'in trasferta'}
+          </span>
+        )}
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .team {
+    display: grid;
+    gap: 0.75rem 2rem;
+    padding: 1.25rem 0;
+    border-top: 2px solid theme('colors.line');
+    background: linear-gradient(theme('colors.night.raised'), theme('colors.night.raised')) left / 0 100% no-repeat;
+    transition: background-size 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), padding 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .team:hover {
+    background-size: 100% 100%;
+    padding-inline: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .team {
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+    }
+  }
+</style>

@@ -1,0 +1,167 @@
+---
+/** Goals for (up) and against (down), round by round. Drag, hover or use the arrow keys to read a match. */
+import type { Match } from '../lib/seasons';
+import { OUTCOME_LABEL, formatDate, isHome, opponent, ourScore, outcome } from '../lib/matches';
+
+interface Props {
+  partite: Match[];
+}
+
+const partite = [...Astro.props.partite].sort((a, b) => a.giornata - b.giornata);
+const max = Math.max(3, ...partite.flatMap((m) => ourScore(m) ?? [0]));
+const lastIndex = Math.max(0, partite.findLastIndex((m) => m.risultato !== null));
+
+const rounds = partite.map((m) => {
+  const s = ourScore(m);
+  const esito = outcome(m);
+  return {
+    g: m.giornata,
+    gf: s?.[0] ?? null,
+    gs: s?.[1] ?? null,
+    esito,
+    titolo: `${opponent(m)} ${isHome(m) ? 'in casa' : 'in trasferta'}`,
+    dettaglio: `Giornata ${m.giornata}, ${formatDate(m.data, { day: 'numeric', month: 'long' })}`,
+    risultato: s && esito ? `${OUTCOME_LABEL[esito]} ${m.risultato}` : 'Senza risultato',
+  };
+});
+const played = rounds.filter((r) => r.esito);
+const current = rounds[lastIndex];
+---
+
+<season-chart data-rounds={JSON.stringify(rounds)} class="block">
+  <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 mb-6">
+    <p class="min-h-[4.75rem]">
+      <span data-out="dettaglio" class="block text-sm text-muted">{current.dettaglio}</span>
+      <strong data-out="titolo" class="block text-xl leading-snug font-extrabold">{current.titolo}</strong>
+      <span data-out="risultato">{current.risultato}</span>
+    </p>
+    <p class="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+      <span class="flex items-center gap-2"><i class="w-3.5 h-3.5 bg-azure"></i>Gol fatti {played.reduce((t, r) => t + r.gf!, 0)}</span>
+      <span class="flex items-center gap-2"><i class="w-3.5 h-3.5 bg-loss"></i>Gol subiti {played.reduce((t, r) => t + r.gs!, 0)}</span>
+    </p>
+  </div>
+
+  <div class="plot" style={`--n:${rounds.length};--max:${max}`}>
+    <input type="range" min="0" max={rounds.length - 1} value={lastIndex} aria-label="Scegli la giornata" aria-valuetext={`${current.dettaglio}: ${current.titolo}, ${current.risultato}`} />
+    {rounds.map((r, i) => (
+      <div class:list={['col', i === lastIndex && 'on']} style={`--i:${i}`} aria-hidden="true">
+        <span class="half up">{r.gf ? <b style={`--v:${r.gf}`}></b> : null}</span>
+        <span class="half down">{r.gs ? <b style={`--v:${r.gs}`}></b> : null}</span>
+        <small>{(r.g === 1 || r.g % 5 === 0) && r.g}</small>
+      </div>
+    ))}
+  </div>
+</season-chart>
+
+<style>
+  .plot {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    cursor: crosshair;
+    touch-action: pan-y;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .plot:has(input:focus-visible) {
+    outline: 3px solid theme('colors.azure.light');
+    outline-offset: 6px;
+  }
+
+  .col {
+    padding: 0 12%;
+  }
+
+  .col.on {
+    background: theme('colors.azure.DEFAULT / 25%');
+  }
+
+  .half {
+    display: flex;
+    height: 6.5rem;
+  }
+
+  .up {
+    align-items: flex-end;
+    border-bottom: 2px solid theme('colors.muted');
+    margin: 0 -16%;
+    padding: 0 16%;
+  }
+
+  .half b {
+    width: 100%;
+    height: calc(var(--v) / var(--max) * 100%);
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: calc(var(--i) * 25ms);
+  }
+
+  .up b { background: theme('colors.azure.DEFAULT'); transform-origin: bottom; }
+  .down b { background: theme('colors.loss'); transform-origin: top; }
+
+  .waiting .half b {
+    transform: scaleY(0);
+  }
+
+  small {
+    display: block;
+    height: 1.75rem;
+    margin: 0 -50%;
+    text-align: center;
+    font-size: 0.8125rem;
+    line-height: 1.75rem;
+  }
+</style>
+
+<script>
+  type Round = { titolo: string; dettaglio: string; risultato: string };
+
+  class SeasonChart extends HTMLElement {
+    connectedCallback() {
+      const rounds: Round[] = JSON.parse(this.dataset.rounds!);
+      const plot = this.querySelector<HTMLElement>('.plot')!;
+      const input = this.querySelector('input')!;
+      const cols = [...this.querySelectorAll('.col')];
+
+      const show = (index: number) => {
+        const i = Math.min(rounds.length - 1, Math.max(0, index));
+        const round = rounds[i];
+        input.value = String(i);
+        input.setAttribute('aria-valuetext', `${round.dettaglio}: ${round.titolo}, ${round.risultato}`);
+        cols.forEach((col, c) => col.classList.toggle('on', c === i));
+        this.querySelectorAll<HTMLElement>('[data-out]').forEach((el) => {
+          el.textContent = round[el.dataset.out as keyof Round];
+        });
+      };
+
+      const fromPointer = (e: PointerEvent) => {
+        const box = plot.getBoundingClientRect();
+        show(Math.floor(((e.clientX - box.left) / box.width) * rounds.length));
+      };
+
+      input.addEventListener('input', () => show(Number(input.value)));
+      plot.addEventListener('pointermove', fromPointer);
+      plot.addEventListener('pointerdown', fromPointer);
+
+      // Bars grow once, when the chart first comes into view
+      plot.classList.add('waiting');
+      const observer = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          plot.classList.remove('waiting');
+          observer.disconnect();
+        },
+        { threshold: 0.3 }
+      );
+      observer.observe(plot);
+    }
+  }
+
+  customElements.define('season-chart', SeasonChart);
+</script>
