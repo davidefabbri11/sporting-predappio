@@ -55,6 +55,7 @@ function fetchUrl(url, retries = 2) {
           return fetchUrl(res.headers.location, retries).then(resolve).catch(reject);
         }
         if (res.statusCode !== 200) {
+          res.resume(); // unread responses keep the process alive
           if (retries > 0) return setTimeout(() => fetchUrl(url, retries - 1).then(resolve).catch(reject), 500);
           return reject(new Error(`HTTP ${res.statusCode}`));
         }
@@ -420,7 +421,16 @@ async function updateTeam(team) {
       continue;
     }
     const url = `https://www.romagnasport.com/ajax/get_giornata_new.php?id_giornata=${idGiornata}&anno=${CONFIG.anno}&gir=${team.idGirone}`;
-    const trovati = parseMarcatoriPartita(await fetchUrl(url), team.idSquadra);
+    let html;
+    try {
+      html = await fetchUrl(url);
+    } catch (err) {
+      // Keep the results already read; the scorers are retried on the next run
+      console.log(`   ⚠️  ${label}: marcatori non scaricati (${err.message})`);
+      process.exitCode = 1;
+      continue;
+    }
+    const trovati = parseMarcatoriPartita(html, team.idSquadra);
     if (!trovati) {
       console.log(`   ℹ️  ${label}: marcatori non pubblicati`);
     } else if (mergeMarcatori(partita, trovati)) {
